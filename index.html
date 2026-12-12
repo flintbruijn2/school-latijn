@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latijn Toetsvoorbereiding – Cap 1 t/m 5</title>
+    <!-- Tailwind CSS voor responsieve en moderne styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter voor duidelijke leesbaarheid en Cinzel voor Romeinse kopjes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        roman: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE7D6',
+                            300: '#E2D4B7',
+                        },
+                        terracotta: {
+                            600: '#A63A2B',
+                            700: '#8C2D20',
+                            800: '#722217',
+                        },
+                        gold: {
+                            500: '#C59B27',
+                            600: '#A8811B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Aangepaste animaties voor flashcards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-inner {
+            transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        /* Subtiele schuifanimatie voor tabs */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-parchment-50 text-stone-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header met Romeins geïnspireerde vormgeving -->
+    <header class="bg-terracotta-700 text-parchment-50 shadow-md border-b-4 border-gold-500">
+        <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-parchment-200 font-semibold mb-1">Lingua Latina • Toetsvoorbereiding</p>
+                    <h1 class="font-roman text-2xl sm:text-3xl font-bold tracking-wide text-white">
+                        Oefenomgeving Latijn
+                    </h1>
+                    <p class="text-sm text-parchment-100 mt-1">
+                        Gebaseerd op jouw lesmateriaal: Woordenlijsten, Werkwoorden Praesens & Belangrijke Begrippen
+                    </p>
+                </div>
+                <!-- Score & Voortgang teller -->
+                <div class="bg-terracotta-800/80 border border-terracotta-600 rounded-xl px-4 py-3 flex items-center gap-4 self-start sm:self-auto">
+                    <div class="text-center">
+                        <span class="block text-xs text-parchment-200">Goed beantwoord</span>
+                        <span id="global-score" class="text-xl font-bold text-gold-500">0</span>
+                    </div>
+                    <div class="h-8 w-px bg-terracotta-600"></div>
+                    <div class="text-center">
+                        <span class="block text-xs text-parchment-200">Reeks</span>
+                        <span id="global-streak" class="text-xl font-bold text-white">0 🔥</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Melding over Cap 6 -->
+            <div class="mt-4 bg-amber-950/40 border border-gold-500/40 rounded-lg px-4 py-2.5 text-xs sm:text-sm text-parchment-100 flex items-start gap-2.5">
+                <span class="text-gold-500 text-base leading-none mt-0.5">ℹ️</span>
+                <span>
+                    <strong>Let op:</strong> In jouw geüploade bestanden zaten de woordenlijsten van <strong>Cap 1 t/m 5</strong> (Cap 6 was niet bijgevoegd). Alle woordjes, werkwoordsvormen en voorbeeldzinnen in deze app gebruiken uitsluitend de geleverde kopieën.
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigatie Tabs -->
+    <nav class="bg-parchment-100 border-b border-parchment-300 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-5xl mx-auto px-2 sm:px-4">
+            <div class="flex overflow-x-auto no-scrollbar py-2 gap-1.5 sm:gap-2" role="tablist">
+                <button onclick="switchTab('tab-woorden')" id="btn-tab-woorden" class="tab-btn active-tab whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-terracotta-700 text-white shadow-sm">
+                    <span>📚</span> 1. Woorden (Cap 1-5)
+                </button>
+                <button onclick="switchTab('tab-werkwoorden')" id="btn-tab-werkwoorden" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-stone-700 hover:bg-parchment-200">
+                    <span>⚡</span> 2. Werkwoordvormen
+                </button>
+                <button onclick="switchTab('tab-zinnen')" id="btn-tab-zinnen" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-stone-700 hover:bg-parchment-200">
+                    <span>🏛️</span> 3. Zinnen Vertalen
+                </button>
+                <button onclick="switchTab('tab-begrippen')" id="btn-tab-begrippen" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-stone-700 hover:bg-parchment-200">
+                    <span>🧠</span> 4. Begrippen & Zinsdelen
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hoofdinhoud -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: WOORDEN CAP 1 T/M 5                                            -->
+        <!-- ===================================================================== -->
+        <section id="tab-woorden" class="tab-content animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-sm border border-parchment-300 p-5 sm:p-6 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-5">
+                    <div>
+                        <h2 class="font-roman text-xl font-bold text-terracotta-700">Woordjestrainer (Latijn → Nederlands)</h2>
+                        <p class="text-sm text-stone-600 mt-0.5">Oefen alle losse woorden exact volgens jouw woordenlijsten van Cap 1 t/m 5.</p>
+                    </div>
+                    <!-- Keuze tussen Flashcards en Quiz -->
+                    <div class="inline-flex rounded-xl bg-parchment-100 p-1 border border-parchment-300 self-start">
+                        <button onclick="setVocabMode('flashcards')" id="mode-flashcards" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-terracotta-700 shadow-sm transition">
+                            🗂️ Flashcards
+                        </button>
+                        <button onclick="setVocabMode('quiz')" id="mode-quiz" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-stone-600 hover:text-stone-900 transition">
+                            ✍️ Overhoor-quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter op Capitulum -->
+                <div class="flex flex-wrap items-center gap-2 mb-6">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 mr-1">Hoofdstuk:</span>
+                    <button onclick="filterVocab('ALL')" class="cap-filter active-cap px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta-700 text-white transition" data-cap="ALL">Alles (166)</button>
+                    <button onclick="filterVocab(1)" class="cap-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200 transition" data-cap="1">Cap 1</button>
+                    <button onclick="filterVocab(2)" class="cap-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200 transition" data-cap="2">Cap 2</button>
+                    <button onclick="filterVocab(3)" class="cap-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200 transition" data-cap="3">Cap 3</button>
+                    <button onclick="filterVocab(4)" class="cap-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200 transition" data-cap="4">Cap 4</button>
+                    <button onclick="filterVocab(5)" class="cap-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200 transition" data-cap="5">Cap 5</button>
+                </div>
+
+                <!-- SUB-MODUS A: FLASHCARDS -->
+                <div id="vocab-flashcards-view">
+                    <div class="flex justify-between items-center text-xs text-stone-500 mb-2">
+                        <span id="fc-counter">Kaart 1 van 166</span>
+                        <span>Tip: Klik op de kaart of druk op <kbd class="px-1.5 py-0.5 bg-parchment-100 border border-parchment-300 rounded">Spatie</kbd> om om te draaien</span>
+                    </div>
+
+                    <!-- Flashcard Container -->
+                    <div onclick="flipFlashcard()" class="perspective-1000 w-full h-64 sm:h-72 cursor-pointer select-none my-2">
+                        <div id="flashcard-inner" class="card-inner relative w-full h-full transform-style-3d">
+                            <!-- Voorkant (Latijn) -->
+                            <div class="absolute inset-0 backface-hidden bg-parchment-100 border-2 border-parchment-300 rounded-2xl flex flex-col items-center justify-center p-6 text-center shadow-sm hover:border-terracotta-600 transition">
+                                <span id="fc-cap-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-terracotta-700/10 text-terracotta-700 mb-3">Capitulum 1</span>
+                                <h3 id="fc-latin" class="text-2xl sm:text-4xl font-bold text-stone-900 tracking-tight">est</h3>
+                                <p class="text-xs text-stone-500 mt-4">Klik om de Nederlandse betekenis te zien</p>
+                            </div>
+                            <!-- Achterkant (Nederlands) -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-terracotta-700 text-white border-2 border-terracotta-800 rounded-2xl flex flex-col items-center justify-center p-6 text-center shadow-md">
+                                <span class="text-xs uppercase tracking-widest text-parchment-200 mb-2">Nederlandse betekenis</span>
+                                <h3 id="fc-dutch" class="text-2xl sm:text-3xl font-bold">is</h3>
+                                <p id="fc-latin-sub" class="text-sm text-parchment-200 mt-3 italic">(est)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcard Actieknoppen -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+                        <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-stone-700 font-semibold text-sm transition">
+                            ← Vorige
+                        </button>
+                        <button onclick="markFlashcard(false)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold text-sm transition">
+                            🔁 Nog oefenen
+                        </button>
+                        <button onclick="markFlashcard(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+                            ✅ Ken ik!
+                        </button>
+                        <button onclick="shuffleFlashcards()" class="px-4 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-stone-700 font-semibold text-sm transition" title="Schud de kaarten">
+                            🔀 Schudden
+                        </button>
+                    </div>
+                    <div id="fc-status-bar" class="text-center text-xs text-stone-500 mt-3">
+                        Geleerd in deze sessie: <span id="fc-learned-count" class="font-bold text-emerald-700">0</span> woorden
+                    </div>
+                </div>
+
+                <!-- SUB-MODUS B: OVERHOOR-QUIZ -->
+                <div id="vocab-quiz-view" class="hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-parchment-100 p-3 rounded-xl border border-parchment-200 mb-5">
+                        <span class="text-xs font-semibold text-stone-600">Vraagtype:</span>
+                        <div class="flex gap-2">
+                            <button onclick="setVocabQuizType('mc')" id="vq-type-mc" class="px-3 py-1 rounded-lg text-xs font-semibold bg-terracotta-700 text-white">Meerkeuze</button>
+                            <button onclick="setVocabQuizType('type')" id="vq-type-type" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-stone-700 border border-parchment-300">Zelf typen</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-parchment-50 border border-parchment-300 rounded-2xl p-6 text-center">
+                        <span id="vq-cap-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-terracotta-700/10 text-terracotta-700 mb-2">Cap 1</span>
+                        <p class="text-xs text-stone-500 uppercase tracking-wider">Wat betekent dit Latijnse woord?</p>
+                        <h3 id="vq-question" class="text-2xl sm:text-3xl font-bold text-stone-900 my-3">vocabulum</h3>
+
+                        <!-- Meerkeuze opties -->
+                        <div id="vq-mc-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mt-5"></div>
+
+                        <!-- Typ-invulveld -->
+                        <div id="vq-type-box" class="hidden max-w-md mx-auto mt-5">
+                            <div class="flex gap-2">
+                                <input type="text" id="vq-input" placeholder="Typ de Nederlandse betekenis..." class="flex-1 px-4 py-2.5 rounded-xl border border-parchment-300 focus:outline-none focus:border-terracotta-600 bg-white text-stone-900" onkeydown="if(event.key==='Enter') checkVocabTyped()">
+                                <button onclick="checkVocabTyped()" class="px-5 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-semibold text-sm transition">Controleer</button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback melding -->
+                        <div id="vq-feedback" class="hidden mt-5 p-3.5 rounded-xl text-sm font-medium max-w-xl mx-auto"></div>
+
+                        <button id="vq-next-btn" onclick="nextVocabQuestion()" class="hidden mt-4 px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-semibold text-sm transition">
+                            Volgend woord →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bronverwijzing Tab 1 -->
+                <div class="mt-6 pt-3 border-t border-parchment-200 flex items-center justify-between text-xs text-stone-500">
+                    <span>📄 Bron: <em>Flint Bruijn - Cap 1 t/m 5 vocabula nova</em></span>
+                    <button onclick="toggleWordListModal()" class="text-terracotta-700 hover:underline font-medium">Bekijk volledige woordenlijst</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: WERKWOORDVORMEN (OVERZICHT WERKWOORDEN PRAESENS)                -->
+        <!-- ===================================================================== -->
+        <section id="tab-werkwoorden" class="tab-content hidden animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-sm border border-parchment-300 p-5 sm:p-6 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-5">
+                    <div>
+                        <h2 class="font-roman text-xl font-bold text-terracotta-700">Werkwoordvormen Praesens Trainer</h2>
+                        <p class="text-sm text-stone-600 mt-0.5">Oefen met actief, passief, imperativus en infinitivus (bijv. <em>vocat / vocate / vocatur</em>).</p>
+                    </div>
+                    <button onclick="toggleCheatSheet('verb-cheatsheet')" class="px-4 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-stone-800 text-xs font-semibold transition self-start">
+                        📖 Toon / Verberg Spiekbriefje (Kopie Werkwoorden)
+                    </button>
+                </div>
+
+                <!-- Uitklapbaar Spiekbriefje exact volgens kopie OVERZICHT WERKWOORDEN PRAESENS -->
+                <div id="verb-cheatsheet" class="hidden mb-6 bg-parchment-50 border border-parchment-300 rounded-xl p-4 overflow-x-auto">
+                    <h3 class="font-bold text-sm text-terracotta-700 mb-2">Overzicht Werkwoorden Praesens (exact uit je kopie)</h3>
+                    <p class="text-xs text-stone-600 mb-3">
+                        <strong>Stam:</strong> het deel dat niet verandert • <strong>Uitgang:</strong> het deel dat wel verandert (bijv. <em>voca-t</em>, <em>voca-nt</em>).
+                    </p>
+                    <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr class="bg-terracotta-700 text-white">
+                                <th class="p-2 border border-terracotta-800">Vorm</th>
+                                <th class="p-2 border border-terracotta-800">Persoon</th>
+                                <th class="p-2 border border-terracotta-800">A-stam<br><span class="font-normal">(roepen)</span></th>
+                                <th class="p-2 border border-terracotta-800">E-stam<br><span class="font-normal">(zien)</span></th>
+                                <th class="p-2 border border-terracotta-800">I-stam lang<br><span class="font-normal">(horen)</span></th>
+                                <th class="p-2 border border-terracotta-800">I-stam kort<br><span class="font-normal">(doen, maken)</span></th>
+                                <th class="p-2 border border-terracotta-800">MK-stam<br><span class="font-normal">(neerleggen, zetten)</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white">
+                            <tr class="bg-parchment-100 font-semibold"><td colspan="7" class="p-1.5 border border-parchment-300 text-terracotta-800">ACTIEF – INDICATIVUS</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">1e ev</td><td class="p-1.5 border border-parchment-200">ik</td><td class="p-1.5 border">voc-o</td><td class="p-1.5 border">vide-o</td><td class="p-1.5 border">audi-o</td><td class="p-1.5 border">faci-o</td><td class="p-1.5 border">pon-o</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">2e ev</td><td class="p-1.5 border border-parchment-200">jij</td><td class="p-1.5 border">voca-s</td><td class="p-1.5 border">vide-s</td><td class="p-1.5 border">audi-s</td><td class="p-1.5 border">faci-s</td><td class="p-1.5 border">pon-i-s</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">3e ev</td><td class="p-1.5 border border-parchment-200">hij/zij/het</td><td class="p-1.5 border">voca-t</td><td class="p-1.5 border">vide-t</td><td class="p-1.5 border">audi-t</td><td class="p-1.5 border">faci-t</td><td class="p-1.5 border">pon-i-t</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">1e mv</td><td class="p-1.5 border border-parchment-200">wij</td><td class="p-1.5 border">voca-mus</td><td class="p-1.5 border">vide-mus</td><td class="p-1.5 border">audi-mus</td><td class="p-1.5 border">faci-mus</td><td class="p-1.5 border">pon-i-mus</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">2e mv</td><td class="p-1.5 border border-parchment-200">jullie</td><td class="p-1.5 border">voca-tis</td><td class="p-1.5 border">vide-tis</td><td class="p-1.5 border">audi-tis</td><td class="p-1.5 border">faci-tis</td><td class="p-1.5 border">pon-i-tis</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">3e mv</td><td class="p-1.5 border border-parchment-200">zij</td><td class="p-1.5 border">voca-nt</td><td class="p-1.5 border">vide-nt</td><td class="p-1.5 border">audi-u-nt</td><td class="p-1.5 border">faci-unt</td><td class="p-1.5 border">pon-u-nt</td></tr>
+
+                            <tr class="bg-parchment-100 font-semibold"><td colspan="7" class="p-1.5 border border-parchment-300 text-terracotta-800">PASSIEF – INDICATIVUS</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">1e ev</td><td class="p-1.5 border border-parchment-200">ik word ...</td><td class="p-1.5 border">voc-or</td><td class="p-1.5 border">vide-or</td><td class="p-1.5 border">audi-or</td><td class="p-1.5 border">faci-or</td><td class="p-1.5 border">pon-or</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">2e ev</td><td class="p-1.5 border border-parchment-200">jij wordt ...</td><td class="p-1.5 border">voca-ris</td><td class="p-1.5 border">vide-ris</td><td class="p-1.5 border">audi-ris</td><td class="p-1.5 border">fac-e-ris</td><td class="p-1.5 border">pon-e-ris</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">3e ev</td><td class="p-1.5 border border-parchment-200">hij/zij/het wordt ...</td><td class="p-1.5 border">voca-tur</td><td class="p-1.5 border">vide-tur</td><td class="p-1.5 border">audi-tur</td><td class="p-1.5 border">faci-tur</td><td class="p-1.5 border">pon-i-tur</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">1e mv</td><td class="p-1.5 border border-parchment-200">wij worden ...</td><td class="p-1.5 border">voca-mur</td><td class="p-1.5 border">vide-mur</td><td class="p-1.5 border">audi-mur</td><td class="p-1.5 border">faci-mur</td><td class="p-1.5 border">pon-i-mur</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">2e mv</td><td class="p-1.5 border border-parchment-200">jullie worden ...</td><td class="p-1.5 border">voca-mini</td><td class="p-1.5 border">vide-mini</td><td class="p-1.5 border">audi-mini</td><td class="p-1.5 border">faci-mini</td><td class="p-1.5 border">pon-i-mini</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">3e mv</td><td class="p-1.5 border border-parchment-200">zij worden ...</td><td class="p-1.5 border">voca-ntur</td><td class="p-1.5 border">vide-ntur</td><td class="p-1.5 border">audi-u-ntur</td><td class="p-1.5 border">faci-u-ntur</td><td class="p-1.5 border">pon-u-ntur</td></tr>
+
+                            <tr class="bg-parchment-100 font-semibold"><td colspan="7" class="p-1.5 border border-parchment-300 text-terracotta-800">IMPERATIVUS & INFINITIVUS</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">Imp. 2e ev</td><td class="p-1.5 border border-parchment-200">gebiedende wijs ev</td><td class="p-1.5 border">voca</td><td class="p-1.5 border">vide</td><td class="p-1.5 border">audi</td><td class="p-1.5 border">fac-e</td><td class="p-1.5 border">pon-e</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">Imp. 2e mv</td><td class="p-1.5 border border-parchment-200">gebiedende wijs mv</td><td class="p-1.5 border">voca-te</td><td class="p-1.5 border">vide-te</td><td class="p-1.5 border">audi-te</td><td class="p-1.5 border">faci-te</td><td class="p-1.5 border">pon-i-te</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">Inf. actief</td><td class="p-1.5 border border-parchment-200">hele werkwoord</td><td class="p-1.5 border">voca-re</td><td class="p-1.5 border">vide-re</td><td class="p-1.5 border">audi-re</td><td class="p-1.5 border">fac-e-re</td><td class="p-1.5 border">pon-e-re</td></tr>
+                            <tr><td class="p-1.5 border border-parchment-200">Inf. passief</td><td class="p-1.5 border border-parchment-200">... worden</td><td class="p-1.5 border">voca-ri</td><td class="p-1.5 border">vide-ri</td><td class="p-1.5 border">audi-ri</td><td class="p-1.5 border">fac-i</td><td class="p-1.5 border">pon-i</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-white p-2.5 rounded-lg border border-parchment-200">
+                            <strong class="text-terracotta-700">ESSE (zijn):</strong> sum (ik ben), es (jij bent), est (hij/zij/het is), sumus (wij zijn), estis (jullie zijn), sunt (zij zijn).<br>
+                            <em>Imperativus:</em> es (wees!), este (weest!) • <em>Infinitivus:</em> esse (zijn)
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-parchment-200">
+                            <strong class="text-terracotta-700">POSSE (kunnen):</strong> pos-sum (ik kan), pot-es (jij kunt), pot-est (hij/zij/het kan), pos-sumus (wij kunnen), pot-estis (jullie kunnen), pos-sunt (zij kunnen).<br>
+                            <em>Infinitivus:</em> posse (kunnen)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Werkwoorden Oefenkaart -->
+                <div class="bg-parchment-50 border border-parchment-300 rounded-2xl p-6">
+                    <div class="text-center mb-5">
+                        <span class="text-xs uppercase tracking-wider text-stone-500 font-semibold">Analyseer & Vertaal deze werkwoordsvorm</span>
+                        <h3 id="verb-q-form" class="text-3xl sm:text-4xl font-bold text-stone-900 mt-2">vocatur</h3>
+                        <p id="verb-q-hint" class="text-xs text-stone-500 mt-1">Stam: vocare = roepen</p>
+                    </div>
+
+                    <div class="max-w-lg mx-auto space-y-4">
+                        <!-- Stap 1: Kies de vorm -->
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-700 mb-1.5">1. Wat voor vorm is dit?</label>
+                            <div class="grid grid-cols-2 gap-2" id="verb-type-buttons">
+                                <button type="button" onclick="selectVerbCategory('Actief (indicativus)')" class="vcat-btn px-3 py-2 rounded-xl border border-parchment-300 bg-white text-xs sm:text-sm font-medium hover:border-terracotta-600 transition">Actief (indicativus)</button>
+                                <button type="button" onclick="selectVerbCategory('Passief (indicativus)')" class="vcat-btn px-3 py-2 rounded-xl border border-parchment-300 bg-white text-xs sm:text-sm font-medium hover:border-terracotta-600 transition">Passief (indicativus)</button>
+                                <button type="button" onclick="selectVerbCategory('Imperativus (gebiedende wijs)')" class="vcat-btn px-3 py-2 rounded-xl border border-parchment-300 bg-white text-xs sm:text-sm font-medium hover:border-terracotta-600 transition">Imperativus (gebiedende wijs)</button>
+                                <button type="button" onclick="selectVerbCategory('Infinitivus (hele werkwoord)')" class="vcat-btn px-3 py-2 rounded-xl border border-parchment-300 bg-white text-xs sm:text-sm font-medium hover:border-terracotta-600 transition">Infinitivus (hele werkwoord)</button>
+                            </div>
+                        </div>
+
+                        <!-- Stap 2: Nederlandse vertaling -->
+                        <div>
+                            <label for="verb-translation-input" class="block text-xs font-semibold text-stone-700 mb-1.5">2. Typ de Nederlandse vertaling (bijv. <em>hij/zij/het wordt geroepen</em>):</label>
+                            <input type="text" id="verb-translation-input" placeholder="Typ hier je vertaling..." class="w-full px-4 py-2.5 rounded-xl border border-parchment-300 bg-white focus:outline-none focus:border-terracotta-600 text-sm" onkeydown="if(event.key==='Enter') checkVerbAnswer()">
+                        </div>
+
+                        <div class="flex justify-center pt-1">
+                            <button onclick="checkVerbAnswer()" class="px-6 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-semibold text-sm shadow-sm transition">
+                                Controleer antwoord
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Feedback blok -->
+                    <div id="verb-feedback" class="hidden mt-5 p-4 rounded-xl text-sm max-w-lg mx-auto"></div>
+
+                    <div class="text-center mt-4">
+                        <button id="verb-next-btn" onclick="nextVerbQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-semibold text-sm transition">
+                            Volgende werkwoordsvorm →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-parchment-200 text-xs text-stone-500">
+                    📄 Bron: <em>OVERZICHT WERKWOORDEN PRAESENS (1)</em> & werkwoorden uit <em>Cap 1 t/m 5</em>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: ZINNEN MET BIJWOORDELIJKE BEPALINGEN VERTALEN                   -->
+        <!-- ===================================================================== -->
+        <section id="tab-zinnen" class="tab-content hidden animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-sm border border-parchment-300 p-5 sm:p-6 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-5">
+                    <div>
+                        <h2 class="font-roman text-xl font-bold text-terracotta-700">Zinnen met Bijwoordelijke Bepalingen</h2>
+                        <p class="text-sm text-stone-600 mt-0.5">Vertaal eenvoudige Latijnse zinnen en bekijk de zinsontleding per woordgroep.</p>
+                    </div>
+                    <button onclick="toggleCheatSheet('abl-cheatsheet')" class="px-4 py-2 rounded-xl bg-parchment-100 hover:bg-parchment-200 border border-parchment-300 text-stone-800 text-xs font-semibold transition self-start">
+                        📖 Hulpkaart Ablativus & Bijw. Bepaling
+                    </button>
+                </div>
+
+                <!-- Hulpkaart uit kopie Belangrijke begrippen -->
+                <div id="abl-cheatsheet" class="hidden mb-6 bg-parchment-50 border border-parchment-300 rounded-xl p-4 text-xs space-y-2">
+                    <h3 class="font-bold text-sm text-terracotta-700">Bijwoordelijke bepaling in het Latijn (uit kopie Belangrijke begrippen)</h3>
+                    <p>Een bijwoordelijke bepaling geeft extra informatie <em>bij een werkwoord</em> (waar, hoe, waarmee, wanneer iets gebeurt, waarheen iemand gaat of waarvandaan iemand komt).</p>
+                    <ul class="list-disc pl-5 space-y-1 text-stone-700">
+                        <li><strong>a. Voorzetsel + ablativus:</strong> bijv. <em>in villa</em> (in het huis), <em>cum servis</em> (met de slaven), <em>sine domino</em> (zonder de meester), <em>ex horto</em> (uit de tuin), <em>ab ostio</em> (weg van de ingang).</li>
+                        <li><strong>c. Los woord in de ablativus:</strong> kies in de vertaling een passend voorzetsel (bijv. <em>baculo</em> = met een stok; <em>lectica</em> = met/in een draagstoel).</li>
+                        <li><strong>Uitgangen Ablativus:</strong> ev: <em>ancill-a, serv-o, puer-o, capitul-o</em> | mv: <em>ancill-is, serv-is, puer-is, capitul-is</em>.</li>
+                    </ul>
+                </div>
+
+                <!-- Navigatie tussen zinnen -->
+                <div class="flex items-center justify-between text-xs text-stone-500 mb-3">
+                    <span id="sent-counter" class="font-semibold text-terracotta-700">Zin 1 van 16</span>
+                    <div class="flex gap-2">
+                        <button onclick="prevSentence()" class="px-3 py-1 rounded-lg bg-parchment-100 hover:bg-parchment-200 text-stone-700 font-medium">← Vorige zin</button>
+                        <button onclick="nextSentence()" class="px-3 py-1 rounded-lg bg-parchment-100 hover:bg-parchment-200 text-stone-700 font-medium">Volgende zin →</button>
+                    </div>
+                </div>
+
+                <!-- Oefenzin kaart -->
+                <div class="bg-parchment-50 border border-parchment-300 rounded-2xl p-5 sm:p-6">
+                    <span id="sent-type-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-terracotta-700/10 text-terracotta-700 mb-2">
+                        Bijwoordelijke bepaling: voorzetsel + ablativus
+                    </span>
+                    <blockquote id="sent-latin" class="text-xl sm:text-2xl font-bold text-stone-900 my-2 leading-relaxed">
+                        Iulius in villa cum familia habitat.
+                    </blockquote>
+
+                    <!-- Woordhulp knop -->
+                    <div class="mt-2 mb-4">
+                        <button onclick="toggleSentenceHints()" class="text-xs text-terracotta-700 hover:underline font-medium">
+                            💡 Toon/verberg betekenis van de losse woorden
+                        </button>
+                        <div id="sent-word-hints" class="hidden mt-2 p-3 bg-white rounded-xl border border-parchment-200 text-xs text-stone-700"></div>
+                    </div>
+
+                    <label for="sent-input" class="block text-xs font-semibold text-stone-700 mb-1.5">Jouw Nederlandse vertaling:</label>
+                    <textarea id="sent-input" rows="2" placeholder="Typ hier je Nederlandse vertaling van de zin..." class="w-full px-4 py-2.5 rounded-xl border border-parchment-300 bg-white focus:outline-none focus:border-terracotta-600 text-sm"></textarea>
+
+                    <div class="flex flex-wrap gap-3 mt-4">
+                        <button onclick="revealSentenceAnalysis()" class="px-5 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-semibold text-sm shadow-sm transition">
+                            Controleer & Bekijk uitwerking
+                        </button>
+                        <button onclick="nextSentence()" class="px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-stone-800 font-semibold text-sm transition">
+                            Volgende zin →
+                        </button>
+                    </div>
+
+                    <!-- Modelvertaling & Zinsontleding -->
+                    <div id="sent-analysis-box" class="hidden mt-5 bg-white border-2 border-emerald-600/30 rounded-xl p-4 sm:p-5 space-y-3">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider font-bold text-emerald-700">Modelvertaling</span>
+                            <p id="sent-model-translation" class="text-base sm:text-lg font-bold text-stone-900 mt-0.5"></p>
+                        </div>
+                        <div class="border-t border-parchment-200 pt-3">
+                            <span class="text-xs uppercase tracking-wider font-bold text-terracotta-700">Stap-voor-stap zinsontleding</span>
+                            <ul id="sent-breakdown" class="mt-2 space-y-1.5 text-xs sm:text-sm text-stone-700"></ul>
+                        </div>
+                        <div class="pt-2 flex items-center gap-2">
+                            <span class="text-xs text-stone-500">Had je de zin goed vertaald?</span>
+                            <button onclick="scoreSentenceSelfCheck(this)" class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-semibold transition">
+                                +1 Punt tellen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-parchment-200 text-xs text-stone-500">
+                    📄 Bron: Woorden uit <em>Cap 1 t/m 5</em> & regels uit <em>Belangrijke begrippen (II. Functies)</em>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: BELANGRIJKE BEGRIPPEN & ZINSDELEN                              -->
+        <!-- ===================================================================== -->
+        <section id="tab-begrippen" class="tab-content hidden animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-sm border border-parchment-300 p-5 sm:p-6 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-5">
+                    <div>
+                        <h2 class="font-roman text-xl font-bold text-terracotta-700">Belangrijke Begrippen & Zinsdelen</h2>
+                        <p class="text-sm text-stone-600 mt-0.5">Leer de definities uitleggen, herken zinsdelen en oefen met eigen Nederlandse voorbeelden.</p>
+                    </div>
+                    <div class="inline-flex rounded-xl bg-parchment-100 p-1 border border-parchment-300 self-start">
+                        <button onclick="setGrammarSubTab('quiz')" id="gsub-quiz" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-terracotta-700 shadow-sm transition">
+                            🎯 Oefenen & Zelf maken
+                        </button>
+                        <button onclick="setGrammarSubTab('theory')" id="gsub-theory" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-stone-600 hover:text-stone-900 transition">
+                            📖 Theorie overzicht
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB A: OEFENEN & ZELF VOORBEELDEN MAKEN -->
+                <div id="grammar-quiz-view">
+                    <!-- Filter op type opdracht -->
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <button onclick="setGrammarMode('all')" class="gmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta-700 text-white" data-gmode="all">Gemengd oefenen</button>
+                        <button onclick="setGrammarMode('definitie')" class="gmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200" data-gmode="definitie">1. Begrippen uitleggen</button>
+                        <button onclick="setGrammarMode('herkennen')" class="gmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200" data-gmode="herkennen">2. Zinsdelen herkennen</button>
+                        <button onclick="setGrammarMode('zelfmaken')" class="gmode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment-100 text-stone-700 hover:bg-parchment-200" data-gmode="zelfmaken">3. Zelf voorbeeld geven</button>
+                    </div>
+
+                    <div class="bg-parchment-50 border border-parchment-300 rounded-2xl p-5 sm:p-6">
+                        <span id="gq-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-terracotta-700/10 text-terracotta-700 mb-2">Begrip uitleggen</span>
+                        <h3 id="gq-prompt" class="text-lg sm:text-xl font-bold text-stone-900 mb-4"></h3>
+
+                        <!-- Meerkeuze container (voor definitie & herkennen) -->
+                        <div id="gq-options" class="space-y-2.5 max-w-2xl"></div>
+
+                        <!-- Zelf voorbeeld typen container -->
+                        <div id="gq-self-box" class="hidden space-y-3 max-w-2xl">
+                            <p id="gq-self-instruction" class="text-xs text-stone-600"></p>
+                            <input type="text" id="gq-self-sentence" placeholder="Typ hier jouw Nederlandse voorbeeldzin..." class="w-full px-4 py-2.5 rounded-xl border border-parchment-300 bg-white focus:outline-none focus:border-terracotta-600 text-sm">
+                            <input type="text" id="gq-self-part" placeholder="Welk woord / welke woordgroep uit jouw zin is dit zinsdeel?" class="w-full px-4 py-2.5 rounded-xl border border-parchment-300 bg-white focus:outline-none focus:border-terracotta-600 text-sm">
+                            <button onclick="checkGrammarSelfExample()" class="px-5 py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-semibold text-sm transition">
+                                Controleer mijn voorbeeld
+                            </button>
+                        </div>
+
+                        <!-- Feedback -->
+                        <div id="gq-feedback" class="hidden mt-5 p-4 rounded-xl text-sm max-w-2xl"></div>
+
+                        <button id="gq-next-btn" onclick="nextGrammarQuestion()" class="hidden mt-4 px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-semibold text-sm transition">
+                            Volgende vraag →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB B: THEORIE OVERZICHT (EXACT UIT KOPIE BELANGRIJKE BEGRIPPEN) -->
+                <div id="grammar-theory-view" class="hidden space-y-5 text-sm">
+                    <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                        <h3 class="font-bold text-base text-terracotta-700 mb-3">II. Functies (Zinsdelen) – Exact volgens jouw kopie</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white p-3.5 rounded-lg border border-parchment-200">
+                                <h4 class="font-bold text-stone-900">1. Persoonsvorm (pv)</h4>
+                                <p class="text-stone-700 mt-1">Een werkwoordsvorm met een persoonsuitgang. Aan de persoonsuitgang kun je zien welke persoon het onderwerp is.<br>
+                                • Uitgang 3e persoon enkelvoud is <strong>-t</strong> (bijv. <em>voca-t</em> = hij/zij/het roept).<br>
+                                • Uitgang 3e persoon meervoud is <strong>-nt</strong> (bijv. <em>voca-nt</em> = zij roepen).</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-lg border border-parchment-200">
+                                <h4 class="font-bold text-stone-900">2. Onderwerp (ond) → Latijn: Nominativus</h4>
+                                <p class="text-stone-700 mt-1">Vind je door te vragen: <strong>Wie/Wat + pv?</strong> (Bijv. <em>Marcus slaat Julia.</em> Wie slaat? <em>Marcus</em>).<br>
+                                • In een <strong>actieve zin</strong> voert het onderwerp de handeling uit.<br>
+                                • In een <strong>passieve zin</strong> ondergaat het onderwerp de handeling (bijv. <em><strong>Julia</strong> wordt geslagen door Marcus</em>).<br>
+                                • <em>Nominativus uitgangen:</em> ev: ancill-a, serv-us, puer, capitulum | mv: ancill-ae, serv-i, puer-i, capitula.</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-lg border border-parchment-200">
+                                <h4 class="font-bold text-stone-900">3. Lijdend voorwerp (lv) → Latijn: Accusativus</h4>
+                                <p class="text-stone-700 mt-1">Ondergaat in een actieve zin de handeling. Vind je door te vragen: <strong>Wie/Wat + pv + onderwerp?</strong> (Bijv. <em>Marcus slaat Julia.</em> Wie slaat Marcus? <em>Julia</em>).<br>
+                                • <em>Accusativus uitgangen:</em> ev: ancill-am, serv-um, puer-um, capitulum | mv: ancill-as, serv-os, puer-os, capitula.</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-lg border border-parchment-200">
+                                <h4 class="font-bold text-stone-900">5. Bijvoeglijke bepaling (bijv bep) → Congruentie of Genitivus</h4>
+                                <p class="text-stone-700 mt-1">Extra informatie <strong>bij een zelfstandig naamwoord</strong> (bijv. een kenmerk of van wie iets is). Voorbeelden: <em>een <strong>groot</strong> eiland</em>, <em>de geldbuidel <strong>van Medus</strong></em>.<br>
+                                • Bijvoeglijk naamwoord: staat in dezelfde naamval, getal en geslacht als het zelfstandig naamwoord (<strong>congruentie</strong>, bijv. <em>insula magna</em>, <em>pueros improbos</em>).<br>
+                                • Zelfstandig naamwoord (van wie iets is): staat in de <strong>genitivus</strong> (<em>sacculus Medi</em>, <em>mater liberorum</em>). Uitgangen: ev: ancill-ae, serv-i, puer-i, capitul-i | mv: ancill-arum, serv-orum, puer-orum, capitul-orum.</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-lg border border-parchment-200">
+                                <h4 class="font-bold text-stone-900">6. Bijwoordelijke bepaling (bijw bep) → Latijn: o.a. Ablativus</h4>
+                                <p class="text-stone-700 mt-1">Extra informatie <strong>bij een werkwoord</strong>. Geeft aan <em>waar, hoe, waarmee of wanneer</em> iets gebeurt, <em>waarheen</em> iemand gaat of <em>waarvandaan</em> iemand komt.<br>
+                                • Nederlands voorbeeld: <em>Julius reist <strong>in een draagstoel</strong> <strong>vanuit Tusculum</strong> <strong>naar zijn villa</strong>.</em><br>
+                                • Latijn: voorzetsel + ablativus (<em>in villa, cum servis, sine domino</em>), voorzetsel + accusativus, los woord in de ablativus (kies passend voorzetsel), of plaatsnamen (acc = richting, abl = waarvandaan, loc = waar).</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-lg border border-parchment-200">
+                                <h4 class="font-bold text-stone-900">4. Meewerkend voorwerp (meewv) → Latijn: Dativus (uitleg bij Cap VII)</h4>
+                                <p class="text-stone-700 mt-1">Geeft aan <em>aan wie</em> iets gegeven/getoond wordt of <em>voor wie</em> iets gedaan wordt (bijv. <em>Vader geeft een appel <strong>aan Marcus</strong></em>). Uitgangen: ev: ancill-ae, serv-o, puer-o, capitul-o | mv: ancill-is, serv-is, puer-is, capitul-is.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-parchment-50 border border-parchment-300 rounded-xl p-4">
+                        <h3 class="font-bold text-base text-terracotta-700 mb-2">I. Woordsoorten (uit kopie Belangrijke begrippen)</h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-700">
+                            <li class="bg-white p-2.5 rounded-lg border border-parchment-200"><strong>1. Werkwoord:</strong> handeling, gebeurtenis of toestand (lopen, vallen, schijnen).</li>
+                            <li class="bg-white p-2.5 rounded-lg border border-parchment-200"><strong>2. Zelfstandig naamwoord:</strong> mens, dier, ding of begrip (vrouw, paard, tafel, liefde).</li>
+                            <li class="bg-white p-2.5 rounded-lg border border-parchment-200"><strong>3. Bijvoeglijk naamwoord:</strong> nadere informatie / eigenschap (groot, Romeins, mooi).</li>
+                            <li class="bg-white p-2.5 rounded-lg border border-parchment-200"><strong>4. Bijwoord:</strong> waar, wanneer, hoe iets gebeurt (daar, nu, opnieuw).</li>
+                            <li class="bg-white p-2.5 rounded-lg border border-parchment-200"><strong>5. Voorzetsel:</strong> in, op, met, zonder, achter (begin van woordgroep: in de tuin).</li>
+                            <li class="bg-white p-2.5 rounded-lg border border-parchment-200"><strong>6. Voornaamwoorden:</strong> persoonlijk (ik, hij), bezittelijk (mijn), vragend (wie?), aanwijzend (deze, dit, die, dat), betrekkelijk (die, dat).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-parchment-200 text-xs text-stone-500">
+                    📄 Bron: <em>Belangrijke begrippen (pagina 1 t/m 4)</em>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer met Bronnen -->
+    <footer class="bg-parchment-200 border-t border-parchment-300 text-stone-700 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4">
+            <h3 class="font-roman text-sm font-bold text-terracotta-800 uppercase tracking-wider mb-2">Gebruikte Bronnen (uitsluitend jouw meegeleverde bestanden)</h3>
+            <ul class="text-xs space-y-1 text-stone-600 list-disc pl-5">
+                <li><strong>Woordenlijsten (Cap 1 t/m 5):</strong> <em>Flint Bruijn - Cap 1 vocabula nova</em>, <em>Flint Bruijn - Cap 2 vocabula nova</em>, <em>Flint Bruijn - Cap 3 vocabula nova</em>, <em>Flint Bruijn - Cap 4 vocabula nova</em>, <em>Flint Bruijn - Cap 5 vocabula nova</em> (en de bijbehorende CSV-exporten).</li>
+                <li><strong>Werkwoordenoverzicht:</strong> <em>OVERZICHT WERKWOORDEN PRAESENS (1)</em> (Actief & Passief indicativus, Imperativus, Infinitivus van A-, E-, I-lang, I-kort en MK-stam, plus onregelmatige werkwoorden <em>esse</em> en <em>posse</em>).</li>
+                <li><strong>Grammatica & Zinsdelen:</strong> <em>Belangrijke begrippen</em> (I. Woordsoorten & II. Functies: persoonsvorm, onderwerp, lijdend voorwerp, meewerkend voorwerp, bijvoeglijke bepaling, bijwoordelijke bepaling en naamvalsuitgangen).</li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Modal voor volledige woordenlijst -->
+    <div id="wordlist-modal" class="hidden fixed inset-0 bg-stone-900/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] flex flex-col shadow-xl border border-parchment-300">
+            <div class="p-4 border-b border-parchment-200 flex items-center justify-between">
+                <h3 class="font-roman font-bold text-lg text-terracotta-700">Volledige Woordenlijst (Cap 1 t/m 5)</h3>
+                <button onclick="toggleWordListModal()" class="px-3 py-1 rounded-lg bg-parchment-100 hover:bg-parchment-200 text-stone-700 font-bold">✕</button>
+            </div>
+            <div class="p-4 overflow-y-auto flex-grow">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-parchment-100 text-stone-700 border-b border-parchment-300">
+                            <th class="p-2">Cap</th>
+                            <th class="p-2">Latijn</th>
+                            <th class="p-2">Nederlands</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wordlist-table-body" class="divide-y divide-parchment-200"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT DATA & LOGICA                                              -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. EXACTE DATA UIT WOORDENLIJSTEN CAP 1 T/M 5
+        // ---------------------------------------------------------------------
+        const VOCAB_DATA = [
+            // CAP 1
+            { cap: 1, la: "est", nl: "is" },
+            { cap: 1, la: "sunt", nl: "zijn" },
+            { cap: 1, la: "quoque", nl: "ook" },
+            { cap: 1, la: "et", nl: "en" },
+            { cap: 1, la: "non", nl: "niet" },
+            { cap: 1, la: "sed", nl: "maar" },
+            { cap: 1, la: "-ne?", nl: "(geeft de vraag aan)" },
+            { cap: 1, la: "ubi?", nl: "waar?" },
+            { cap: 1, la: "fluvius, mv fluvii", nl: "rivier, rivieren" },
+            { cap: 1, la: "magnus", nl: "groot" },
+            { cap: 1, la: "parvus", nl: "klein" },
+            { cap: 1, la: "insula, mv insulae", nl: "eiland" },
+            { cap: 1, la: "oppidum, mv oppida", nl: "stad" },
+            { cap: 1, la: "Graec-us, -a, -um", nl: "Grieks" },
+            { cap: 1, la: "Roman-us, -a, -um", nl: "Romeins" },
+            { cap: 1, la: "mult-i, -ae, -a", nl: "veel" },
+            { cap: 1, la: "pauc-i, -ae, -a", nl: "weinig" },
+            { cap: 1, la: "num?", nl: "toch zeker niet" },
+            { cap: 1, la: "quid?", nl: "wat" },
+            { cap: 1, la: "oceanus", nl: "oceaan" },
+            { cap: 1, la: "imperium", nl: "rijk" },
+            { cap: 1, la: "provincia", nl: "provincie" },
+            { cap: 1, la: "I = unus, una, unum", nl: "één" },
+            { cap: 1, la: "II = duo", nl: "twee" },
+            { cap: 1, la: "numerus", nl: "getal / aantal" },
+            { cap: 1, la: "III = tres", nl: "drie" },
+            { cap: 1, la: "M = mille", nl: "duizend" },
+            { cap: 1, la: "littera", nl: "letter" },
+            { cap: 1, la: "prim-us, -a, -um", nl: "eerste" },
+            { cap: 1, la: "secund-us, -a, -um", nl: "tweede / twee" },
+            { cap: 1, la: "terti-us, -a, -um", nl: "derde" },
+            { cap: 1, la: "Latin-us, -a, -um", nl: "Latijns" },
+            { cap: 1, la: "vocabulum", nl: "woord" },
+            { cap: 1, la: "capitulum", nl: "hoofdstuk" },
+            { cap: 1, la: "VI = sex", nl: "zes" },
+            { cap: 1, la: "syllaba", nl: "lettergreep" },
+            { cap: 1, la: "grammatica", nl: "grammatica" },
+            { cap: 1, la: "singularis", nl: "enkelvoud" },
+            { cap: 1, la: "pluralis", nl: "meervoud" },
+            { cap: 1, la: "exemplum", nl: "voorbeeld" },
+            { cap: 1, la: "pensum", nl: "taak" },
+
+            // CAP 2
+            { cap: 2, la: "vir, mv viri", nl: "man" },
+            { cap: 2, la: "femina", nl: "vrouw" },
+            { cap: 2, la: "puer, mv pueri", nl: "jongen" },
+            { cap: 2, la: "puella", nl: "meisje" },
+            { cap: 2, la: "-que", nl: "en" },
+            { cap: 2, la: "familia", nl: "familie" },
+            { cap: 2, la: "pater", nl: "vader" },
+            { cap: 2, la: "mater", nl: "moeder" },
+            { cap: 2, la: "filius", nl: "zoon" },
+            { cap: 2, la: "filia", nl: "dochter" },
+            { cap: 2, la: "quis?", nl: "wie? (M)" },
+            { cap: 2, la: "quae?", nl: "wie? (V)" },
+            { cap: 2, la: "qui?", nl: "wie?" },
+            { cap: 2, la: "liberi", nl: "kinderen" },
+            { cap: 2, la: "servus", nl: "slaaf" },
+            { cap: 2, la: "dominus", nl: "meester" },
+            { cap: 2, la: "ancilla", nl: "slavin" },
+            { cap: 2, la: "domina", nl: "meesteres" },
+            { cap: 2, la: "duo, duae, duo", nl: "twee" },
+            { cap: 2, la: "cuius?", nl: "van wie" },
+            { cap: 2, la: "quot?", nl: "hoeveel" },
+            { cap: 2, la: "C = centum", nl: "honderd" },
+            { cap: 2, la: "tres, tres, tria", nl: "drie" },
+            { cap: 2, la: "ceter-i, -ae, -a", nl: "de anderen" },
+            { cap: 2, la: "me-us, -a, -um", nl: "mijn, van mij" },
+            { cap: 2, la: "tu-us, -a, -um", nl: "jouw, van jou" },
+            { cap: 2, la: "liber, mv libri", nl: "boek" },
+            { cap: 2, la: "antiqu-us, -a, -um", nl: "oud" },
+            { cap: 2, la: "nov-us, -a, -um", nl: "nieuw" },
+            { cap: 2, la: "titulus", nl: "titel" },
+            { cap: 2, la: "pagina", nl: "pagina" },
+            { cap: 2, la: "masculinum", nl: "mannelijk" },
+            { cap: 2, la: "femininum", nl: "vrouwelijk" },
+            { cap: 2, la: "neutrum", nl: "geen van beide" },
+            { cap: 2, la: "genitivus", nl: "bijvoeglijke bepaling" },
+
+            // CAP 3
+            { cap: 3, la: "scaena", nl: "scène" },
+            { cap: 3, la: "persona", nl: "personage" },
+            { cap: 3, la: "cantat", nl: "zingt" },
+            { cap: 3, la: "laet-us, -a, -um", nl: "blij" },
+            { cap: 3, la: "irat-us, -a, -um", nl: "boos" },
+            { cap: 3, la: "pulsat", nl: "klopt / slaat" },
+            { cap: 3, la: "iam", nl: "nu" },
+            { cap: 3, la: "plorat", nl: "huilt" },
+            { cap: 3, la: "ridet", nl: "lacht" },
+            { cap: 3, la: "videt", nl: "ziet" },
+            { cap: 3, la: "vocat", nl: "roept" },
+            { cap: 3, la: "me", nl: "mij" },
+            { cap: 3, la: "venit", nl: "komt" },
+            { cap: 3, la: "interrogat", nl: "hij/zij ondervraagt" },
+            { cap: 3, la: "respondet", nl: "hij/zij antwoordt" },
+            { cap: 3, la: "te", nl: "jij / u / jou / je" },
+            { cap: 3, la: "cur?", nl: "waarom?" },
+            { cap: 3, la: "quia", nl: "omdat" },
+            { cap: 3, la: "eam", nl: "haar" },
+            { cap: 3, la: "prob-us, -a, -um", nl: "goed (braaf)" },
+            { cap: 3, la: "improb-us, -a, -um", nl: "slecht (stout)" },
+            { cap: 3, la: "dormit", nl: "hij/zij slaapt" },
+            { cap: 3, la: "hic", nl: "hier" },
+            { cap: 3, la: "audit", nl: "hij/zij hoort" },
+            { cap: 3, la: "neque", nl: "en niet / noch" },
+            { cap: 3, la: "eum", nl: "hem" },
+            { cap: 3, la: "verberat", nl: "hij/zij ranselt af" },
+            { cap: 3, la: "iam non", nl: "niet meer" },
+            { cap: 3, la: "(puer) qui", nl: "(de jongen) die" },
+            { cap: 3, la: "(puella) quae; (femina) quae", nl: "dat, die" },
+            { cap: 3, la: "(Aemilia), quam", nl: "die" },
+            { cap: 3, la: "(Puer) quem", nl: "die" },
+            { cap: 3, la: "quem?", nl: "wie?" },
+            { cap: 3, la: "nominativus", nl: "nominatief" },
+            { cap: 3, la: "accusativus", nl: "accusatief" },
+            { cap: 3, la: "verbum", nl: "werkwoord" },
+
+            // CAP 4
+            { cap: 4, la: "sacculus", nl: "zakje" },
+            { cap: 4, la: "eius", nl: "zijn/haar" },
+            { cap: 4, la: "pecunia", nl: "geld" },
+            { cap: 4, la: "habet", nl: "heeft" },
+            { cap: 4, la: "nummus", nl: "munt" },
+            { cap: 4, la: "numerat", nl: "telt" },
+            { cap: 4, la: "IV = quattuor", nl: "vier (4)" },
+            { cap: 4, la: "V = quinque", nl: "vijf (5)" },
+            { cap: 4, la: "VII = septem", nl: "zeven (7)" },
+            { cap: 4, la: "VIII = octo", nl: "acht (8)" },
+            { cap: 4, la: "IX = novem", nl: "negen (9)" },
+            { cap: 4, la: "X = decem", nl: "tien (10)" },
+            { cap: 4, la: "tantum", nl: "slechts / alleen" },
+            { cap: 4, la: "rursus", nl: "opnieuw / weer" },
+            { cap: 4, la: "su-us, -a, -um", nl: "zijn/haar (eigen) / hun" },
+            { cap: 4, la: "adest", nl: "is aanwezig" },
+            { cap: 4, la: "abest", nl: "is afwezig" },
+            { cap: 4, la: "adsunt", nl: "zijn aanwezig" },
+            { cap: 4, la: "absunt", nl: "zijn afwezig" },
+            { cap: 4, la: "voca!", nl: "roep!" },
+            { cap: 4, la: "veni!", nl: "kom!" },
+            { cap: 4, la: "salutat", nl: "begroet" },
+            { cap: 4, la: "salve", nl: "hallo / groeten" },
+            { cap: 4, la: "tacet", nl: "zwijgt" },
+            { cap: 4, la: "null-us, null-a, null-um", nl: "geen" },
+            { cap: 4, la: "accusat", nl: "beschuldigt" },
+            { cap: 4, la: "ecce", nl: "kijk!" },
+            { cap: 4, la: "mensa", nl: "tafel" },
+            { cap: 4, la: "ponit", nl: "plaatsen / legt neer" },
+            { cap: 4, la: "baculum", nl: "stok" },
+            { cap: 4, la: "vacuus", nl: "leeg" },
+            { cap: 4, la: "bon-us, -a, -um", nl: "goed" },
+            { cap: 4, la: "sumit", nl: "neemt" },
+            { cap: 4, la: "discedit", nl: "vertrekt" },
+            { cap: 4, la: "(baculum) quod; (capitulum) quod", nl: "(de stok) die/dat" },
+            { cap: 4, la: "is", nl: "hij/die" },
+            { cap: 4, la: "vocativus", nl: "vocativus" },
+            { cap: 4, la: "imperat", nl: "beveelt" },
+            { cap: 4, la: "paret", nl: "gehoorzaamt" },
+            { cap: 4, la: "imperativus", nl: "gebiedende wijs" },
+            { cap: 4, la: "indicativus", nl: "aantonende wijs" },
+
+            // CAP 5
+            { cap: 5, la: "villa", nl: "huis" },
+            { cap: 5, la: "hortus", nl: "tuin" },
+            { cap: 5, la: "habitat", nl: "woont" },
+            { cap: 5, la: "eorum", nl: "van hen, hun (m)" },
+            { cap: 5, la: "earum", nl: "van hen, hun (v)" },
+            { cap: 5, la: "ea", nl: "zij (ev + mv)" },
+            { cap: 5, la: "in + abl", nl: "in" },
+            { cap: 5, la: "cum + abl", nl: "met" },
+            { cap: 5, la: "rosa", nl: "roos" },
+            { cap: 5, la: "lilium", nl: "lelie" },
+            { cap: 5, la: "pulcher, pulchra, pulchrum", nl: "mooi" },
+            { cap: 5, la: "nasus", nl: "neus" },
+            { cap: 5, la: "foedus, -a, -um", nl: "lelijk" },
+            { cap: 5, la: "amat", nl: "houden van / houdt van" },
+            { cap: 5, la: "solus, -a, -um", nl: "alleen" },
+            { cap: 5, la: "ostium", nl: "ingang" },
+            { cap: 5, la: "fenestra", nl: "raam" },
+            { cap: 5, la: "atrium", nl: "(grote Romeinse) hal" },
+            { cap: 5, la: "impluvium", nl: "waterbak (in atrium)" },
+            { cap: 5, la: "aqua", nl: "water" },
+            { cap: 5, la: "etiam", nl: "ook" },
+            { cap: 5, la: "peristylum", nl: "zuilengalerij rondom de binnentuin" },
+            { cap: 5, la: "cubiculum", nl: "kamer" },
+            { cap: 5, la: "sine + abl", nl: "zonder" },
+            { cap: 5, la: "ab + abl", nl: "weg... van" },
+            { cap: 5, la: "vocate!", nl: "roep (in imperativus) / roept!" },
+            { cap: 5, la: "carpit", nl: "hij/zij/het plukt" },
+            { cap: 5, la: "ex + abl", nl: "uit" },
+            { cap: 5, la: "delectat", nl: "hij/zij/het maakt blij" },
+            { cap: 5, la: "agit", nl: "hij/zij/het doet" },
+            { cap: 5, la: "age, agite!", nl: "hup, vooruit, kom op" },
+            { cap: 5, la: "ablativus", nl: "naamval voor bijwoordelijke bepaling" }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. DATA VOOR TAB 2: WERKWOORDVORMEN (OVERZICHT WERKWOORDEN PRAESENS)
+        // ---------------------------------------------------------------------
+        const VERB_FORMS_DATA = [
+            { form: "vocat", base: "vocare = roepen (A-stam)", category: "Actief (indicativus)", accept: ["hij roept", "zij roept", "het roept", "hij/zij/het roept", "roept"], model: "hij/zij/het roept", explanation: "Stam voca- + uitgang -t (3e persoon enkelvoud actief)." },
+            { form: "vocate", base: "vocare = roepen (A-stam)", category: "Imperativus (gebiedende wijs)", accept: ["roep", "roept", "jullie moeten roepen"], model: "roep! / roept! (jullie moeten roepen)", explanation: "Stam voca- + uitgang -te (imperativus 2e persoon meervoud)." },
+            { form: "vocatur", base: "vocare = roepen (A-stam)", category: "Passief (indicativus)", accept: ["hij wordt geroepen", "zij wordt geroepen", "het wordt geroepen", "hij/zij/het wordt geroepen", "wordt geroepen"], model: "hij/zij/het wordt geroepen", explanation: "Stam voca- + uitgang -tur (3e persoon enkelvoud passief)." },
+            { form: "voca", base: "vocare = roepen (A-stam)", category: "Imperativus (gebiedende wijs)", accept: ["roep"], model: "roep!", explanation: "Kale stam voca (imperativus 2e persoon enkelvoud)." },
+            { form: "vocant", base: "vocare = roepen (A-stam)", category: "Actief (indicativus)", accept: ["zij roepen", "roepen"], model: "zij roepen", explanation: "Stam voca- + uitgang -nt (3e persoon meervoud actief)." },
+            { form: "vocantur", base: "vocare = roepen (A-stam)", category: "Passief (indicativus)", accept: ["zij worden geroepen", "worden geroepen"], model: "zij worden geroepen", explanation: "Stam voca- + uitgang -ntur (3e persoon meervoud passief)." },
+            { form: "voco", base: "vocare = roepen (A-stam)", category: "Actief (indicativus)", accept: ["ik roep", "roep"], model: "ik roep", explanation: "Stam voc- + uitgang -o (1e persoon enkelvoud actief)." },
+            { form: "vocor", base: "vocare = roepen (A-stam)", category: "Passief (indicativus)", accept: ["ik word geroepen", "word geroepen"], model: "ik word geroepen", explanation: "Stam voc- + uitgang -or (1e persoon enkelvoud passief)." },
+            { form: "vocare", base: "vocare = roepen (A-stam)", category: "Infinitivus (hele werkwoord)", accept: ["roepen"], model: "roepen", explanation: "Stam voca- + uitgang -re (infinitivus actief)." },
+            { form: "vocari", base: "vocare = roepen (A-stam)", category: "Infinitivus (hele werkwoord)", accept: ["geroepen worden"], model: "geroepen worden", explanation: "Stam voca- + uitgang -ri (infinitivus passief)." },
+            { form: "videt", base: "videre = zien (E-stam)", category: "Actief (indicativus)", accept: ["hij ziet", "zij ziet", "het ziet", "hij/zij/het ziet", "ziet"], model: "hij/zij/het ziet", explanation: "Stam vide- + uitgang -t (3e persoon enkelvoud actief)." },
+            { form: "videtur", base: "videre = zien (E-stam)", category: "Passief (indicativus)", accept: ["hij wordt gezien", "zij wordt gezien", "het wordt gezien", "hij/zij/het wordt gezien", "wordt gezien"], model: "hij/zij/het wordt gezien", explanation: "Stam vide- + uitgang -tur (3e persoon enkelvoud passief)." },
+            { form: "videntur", base: "videre = zien (E-stam)", category: "Passief (indicativus)", accept: ["zij worden gezien", "worden gezien"], model: "zij worden gezien", explanation: "Stam vide- + uitgang -ntur (3e persoon meervoud passief)." },
+            { form: "videte", base: "videre = zien (E-stam)", category: "Imperativus (gebiedende wijs)", accept: ["zie", "ziet", "jullie moeten zien"], model: "ziet! (jullie moeten zien)", explanation: "Stam vide- + uitgang -te (imperativus 2e persoon meervoud)." },
+            { form: "videri", base: "videre = zien (E-stam)", category: "Infinitivus (hele werkwoord)", accept: ["gezien worden"], model: "gezien worden", explanation: "Stam vide- + uitgang -ri (infinitivus passief)." },
+            { form: "audiunt", base: "audire = horen (I-stam lang)", category: "Actief (indicativus)", accept: ["zij horen", "horen"], model: "zij horen", explanation: "Stam audi- + bindklinker -u- + uitgang -nt (3e persoon meervoud actief)." },
+            { form: "auditur", base: "audire = horen (I-stam lang)", category: "Passief (indicativus)", accept: ["hij wordt gehoord", "zij wordt gehoord", "het wordt gehoord", "hij/zij/het wordt gehoord", "wordt gehoord"], model: "hij/zij/het wordt gehoord", explanation: "Stam audi- + uitgang -tur (3e persoon enkelvoud passief)." },
+            { form: "audi", base: "audire = horen (I-stam lang)", category: "Imperativus (gebiedende wijs)", accept: ["hoor", "luister"], model: "hoor!", explanation: "Kale stam audi (imperativus 2e persoon enkelvoud)." },
+            { form: "audiri", base: "audire = horen (I-stam lang)", category: "Infinitivus (hele werkwoord)", accept: ["gehoord worden"], model: "gehoord worden", explanation: "Stam audi- + uitgang -ri (infinitivus passief)." },
+            { form: "faciunt", base: "facere = doen, maken (I-stam kort)", category: "Actief (indicativus)", accept: ["zij doen", "zij maken", "doen", "maken"], model: "zij doen / zij maken", explanation: "Stam faci- + uitgang -unt (3e persoon meervoud actief)." },
+            { form: "facitur", base: "facere = doen, maken (I-stam kort)", category: "Passief (indicativus)", accept: ["het wordt gedaan", "het wordt gemaakt", "hij wordt gemaakt", "zij wordt gemaakt", "hij/zij/het wordt gedaan", "hij/zij/het wordt gemaakt", "wordt gedaan", "wordt gemaakt"], model: "hij/zij/het wordt gedaan / gemaakt", explanation: "Stam faci- + uitgang -tur (3e persoon enkelvoud passief)." },
+            { form: "facite", base: "facere = doen, maken (I-stam kort)", category: "Imperativus (gebiedende wijs)", accept: ["doe", "doet", "maak", "maakt", "jullie moeten doen", "jullie moeten maken"], model: "doet! / maakt!", explanation: "Stam faci- + uitgang -te (imperativus 2e persoon meervoud)." },
+            { form: "ponit", base: "ponere = neerleggen, zetten (MK-stam)", category: "Actief (indicativus)", accept: ["hij legt neer", "zij legt neer", "het legt neer", "hij zet", "zij zet", "hij/zij/het legt neer", "hij/zij/het zet", "legt neer", "zet"], model: "hij/zij/het legt neer / zet", explanation: "Stam pon- + bindklinker -i- + uitgang -t (3e persoon enkelvoud actief)." },
+            { form: "ponitur", base: "ponere = neerleggen, zetten (MK-stam)", category: "Passief (indicativus)", accept: ["het wordt neergelegd", "het wordt gezet", "hij wordt neergelegd", "hij/zij/het wordt neergelegd", "wordt neergelegd", "wordt gezet"], model: "hij/zij/het wordt neergelegd / gezet", explanation: "Stam pon- + bindklinker -i- + uitgang -tur (3e persoon enkelvoud passief)." },
+            { form: "ponite", base: "ponere = neerleggen, zetten (MK-stam)", category: "Imperativus (gebiedende wijs)", accept: ["leg neer", "legt neer", "zet", "jullie moeten neerleggen", "jullie moeten zetten"], model: "legt neer! / zet!", explanation: "Stam pon- + bindklinker -i- + uitgang -te (imperativus 2e persoon meervoud)." },
+            { form: "poni", base: "ponere = neerleggen, zetten (MK-stam)", category: "Infinitivus (hele werkwoord)", accept: ["neergelegd worden", "gezet worden"], model: "neergelegd worden / gezet worden", explanation: "Stam pon- + uitgang -i (infinitivus passief bij MK-stam)." },
+            { form: "sumus", base: "esse = zijn (onregelmatig)", category: "Actief (indicativus)", accept: ["wij zijn", "zijn"], model: "wij zijn", explanation: "Onregelmatig werkwoord esse: 1e persoon meervoud (wij zijn)." },
+            { form: "estis", base: "esse = zijn (onregelmatig)", category: "Actief (indicativus)", accept: ["jullie zijn", "zijn"], model: "jullie zijn", explanation: "Onregelmatig werkwoord esse: 2e persoon meervoud (jullie zijn)." },
+            { form: "potest", base: "posse = kunnen (onregelmatig)", category: "Actief (indicativus)", accept: ["hij kan", "zij kan", "het kan", "hij/zij/het kan", "kan"], model: "hij/zij/het kan", explanation: "Onregelmatig werkwoord posse: pot-est = 3e persoon enkelvoud (hij/zij/het kan)." },
+            { form: "possunt", base: "posse = kunnen (onregelmatig)", category: "Actief (indicativus)", accept: ["zij kunnen", "kunnen"], model: "zij kunnen", explanation: "Onregelmatig werkwoord posse: pos-sunt = 3e persoon meervoud (zij kunnen)." },
+            { form: "cantant", base: "cantat = zingt (A-stam, Cap 3)", category: "Actief (indicativus)", accept: ["zij zingen", "zingen"], model: "zij zingen", explanation: "Stam canta- + uitgang -nt (3e persoon meervoud actief)." },
+            { form: "verberatur", base: "verberat = ranselt af (A-stam, Cap 3)", category: "Passief (indicativus)", accept: ["hij wordt afgeranseld", "zij wordt afgeranseld", "hij/zij/het wordt afgeranseld", "wordt afgeranseld"], model: "hij/zij/het wordt afgeranseld", explanation: "Stam verbera- + uitgang -tur (3e persoon enkelvoud passief)." }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 3. DATA VOOR TAB 3: ZINNEN MET BIJWOORDELIJKE BEPALINGEN (CAP 1-5)
+        // ---------------------------------------------------------------------
+        const SENTENCES_DATA = [
+            {
+                latin: "Iulius in villa cum familia habitat.",
+                type: "Voorzetsel + ablativus (2x)",
+                hints: "villa = huis • cum + abl = met • familia = familie • habitat = woont",
+                translation: "Julius woont in het huis met (zijn) familie.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>habitat</em> (woont – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Iulius</em> (nominativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 1 (waar?):</strong> <em>in villa</em> (voorzetsel <em>in</em> + ablativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 2 (met wie?):</strong> <em>cum familia</em> (voorzetsel <em>cum</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Dominus baculo servum improbum verberat.",
+                type: "Los woord in de ablativus (waarmee?)",
+                hints: "dominus = meester • baculum = stok • servus = slaaf • improbus = slecht/stout • verberat = ranselt af",
+                translation: "De meester ranselt de stoute slaaf af met een stok.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>verberat</em> (ranselt af – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Dominus</em> (nominativus enkelvoud).",
+                    "<strong>Lijdend voorwerp (lv):</strong> <em>servum improbum</em> (accusativus enkelvoud; <em>improbum</em> congrueert als bijvoeglijke bepaling).",
+                    "<strong>Bijwoordelijke bepaling (waarmee?):</strong> <em>baculo</em> (los woord in de ablativus enkelvoud → vertaal met voorzetsel 'met')."
+                ]
+            },
+            {
+                latin: "Puella in horto rosas pulchras carpit.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "puella = meisje • hortus = tuin • rosa = roos • pulcher = mooi • carpit = plukt",
+                translation: "Het meisje plukt in de tuin mooie rozen.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>carpit</em> (plukt – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Puella</em> (nominativus enkelvoud).",
+                    "<strong>Lijdend voorwerp (lv):</strong> <em>rosas pulchras</em> (accusativus meervoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in horto</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Servus sine domino ex atrio discedit.",
+                type: "Voorzetsel + ablativus (2x)",
+                hints: "servus = slaaf • sine + abl = zonder • dominus = meester • ex + abl = uit • atrium = hal • discedit = vertrekt",
+                translation: "De slaaf vertrekt zonder de meester uit de hal.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>discedit</em> (vertrekt – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Servus</em> (nominativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 1:</strong> <em>sine domino</em> (voorzetsel <em>sine</em> + ablativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 2 (waarvandaan?):</strong> <em>ex atrio</em> (voorzetsel <em>ex</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Pueri in impluvio aquam vident.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "puer = jongen • impluvium = waterbak • aqua = water • videt = ziet",
+                translation: "De jongens zien het water in de waterbak.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>vident</em> (zien – 3e mv actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Pueri</em> (nominativus meervoud).",
+                    "<strong>Lijdend voorwerp (lv):</strong> <em>aquam</em> (accusativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in impluvio</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Ancillae ab ostio vocantur.",
+                type: "Passieve zin + voorzetsel met ablativus",
+                hints: "ancilla = slavin • ab + abl = weg... van / bij • ostium = ingang • vocat = roept",
+                translation: "De slavinnen worden weggeroepen van de ingang (of: bij de ingang geroepen).",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>vocantur</em> (worden geroepen – 3e mv passief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Ancillae</em> (nominativus meervoud; ondergaat in een passieve zin de handeling).",
+                    "<strong>Bijwoordelijke bepaling (waarvandaan?):</strong> <em>ab ostio</em> (voorzetsel <em>ab</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Mater cum liberis in peristylo est.",
+                type: "Voorzetsel + ablativus (2x)",
+                hints: "mater = moeder • cum + abl = met • liberi = kinderen • peristylum = zuilengalerij • est = is",
+                translation: "De moeder is met de kinderen in de zuilengalerij.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>est</em> (is – 3e ev van <em>esse</em>).",
+                    "<strong>Onderwerp (ond):</strong> <em>Mater</em> (nominativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 1:</strong> <em>cum liberis</em> (voorzetsel <em>cum</em> + ablativus meervoud).",
+                    "<strong>Bijwoordelijke bepaling 2 (waar?):</strong> <em>in peristylo</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Dominus pecuniam in sacculo ponit.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "dominus = meester • pecunia = geld • sacculus = zakje • ponit = legt neer / plaatst",
+                translation: "De meester legt het geld neer in het zakje (of: stopt het geld in het zakje).",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>ponit</em> (legt neer – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Dominus</em> (nominativus enkelvoud).",
+                    "<strong>Lijdend voorwerp (lv):</strong> <em>pecuniam</em> (accusativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in sacculo</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Femina pulchra a viris videtur.",
+                type: "Passieve zin + voorzetsel met ablativus",
+                hints: "femina = vrouw • pulcher = mooi • ab/a + abl = door / weg van • vir = man • videt = ziet",
+                translation: "De mooie vrouw wordt door de mannen gezien.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>videtur</em> (wordt gezien – 3e ev passief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Femina pulchra</em> (nominativus enkelvoud; <em>pulchra</em> is bijvoeglijke bepaling).",
+                    "<strong>Bijwoordelijke bepaling:</strong> <em>a viris</em> (voorzetsel <em>a/ab</em> + ablativus meervoud)."
+                ]
+            },
+            {
+                latin: "Puer iratus baculo mensam pulsat.",
+                type: "Los woord in de ablativus (waarmee?)",
+                hints: "puer = jongen • iratus = boos • baculum = stok • mensa = tafel • pulsat = klopt / slaat",
+                translation: "De boze jongen slaat met een stok op de tafel.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>pulsat</em> (slaat – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Puer iratus</em> (nominativus enkelvoud).",
+                    "<strong>Lijdend voorwerp (lv):</strong> <em>mensam</em> (accusativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling (waarmee?):</strong> <em>baculo</em> (los woord in de ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "In cubiculo nullus servus dormit.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "cubiculum = kamer • nullus = geen • servus = slaaf • dormit = slaapt",
+                translation: "In de kamer slaapt geen slaaf.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>dormit</em> (slaapt – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>nullus servus</em> (nominativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>In cubiculo</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Pater in atrio nummos numerat.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "pater = vader • atrium = hal • nummus = munt • numerat = telt",
+                translation: "Vader telt in de hal de munten.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>numerat</em> (telt – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Pater</em> (nominativus enkelvoud).",
+                    "<strong>Lijdend voorwerp (lv):</strong> <em>nummos</em> (accusativus meervoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in atrio</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Puellae laetae in horto cantant.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "puella = meisje • laetus = blij • hortus = tuin • cantat = zingt",
+                translation: "De blije meisjes zingen in de tuin.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>cantant</em> (zingen – 3e mv actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Puellae laetae</em> (nominativus meervoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in horto</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Servus improbus cum pecunia ex villa venit.",
+                type: "Voorzetsel + ablativus (2x)",
+                hints: "servus = slaaf • improbus = slecht/stout • cum + abl = met • pecunia = geld • ex + abl = uit • villa = huis • venit = komt",
+                translation: "De stoute slaaf komt met het geld uit het huis.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>venit</em> (komt – 3e ev actief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Servus improbus</em> (nominativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 1:</strong> <em>cum pecunia</em> (voorzetsel <em>cum</em> + ablativus enkelvoud).",
+                    "<strong>Bijwoordelijke bepaling 2 (waarvandaan?):</strong> <em>ex villa</em> (voorzetsel <em>ex</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Libri antiqui in mensa sunt.",
+                type: "Voorzetsel + ablativus (waar?)",
+                hints: "liber = boek • antiquus = oud • mensa = tafel • sunt = zijn",
+                translation: "De oude boeken zijn (liggen) op de tafel.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>sunt</em> (zijn – 3e mv van <em>esse</em>).",
+                    "<strong>Onderwerp (ond):</strong> <em>Libri antiqui</em> (nominativus meervoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in mensa</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            },
+            {
+                latin: "Pueri a magistro in scaena audiuntur.",
+                type: "Passieve zin + ablativus",
+                hints: "puer = jongen • scaena = scène • audit = hoort",
+                translation: "De jongens worden op het toneel (in de scène) gehoord.",
+                breakdown: [
+                    "<strong>Persoonsvorm (pv):</strong> <em>audiuntur</em> (worden gehoord – 3e mv passief).",
+                    "<strong>Onderwerp (ond):</strong> <em>Pueri</em> (nominativus meervoud).",
+                    "<strong>Bijwoordelijke bepaling (waar?):</strong> <em>in scaena</em> (voorzetsel <em>in</em> + ablativus enkelvoud)."
+                ]
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 4. DATA VOOR TAB 4: BELANGRIJKE BEGRIPPEN & ZINSDELEN
+        // ---------------------------------------------------------------------
+        const GRAMMAR_QUESTIONS = [
+            // TYPE 1: DEFINITIE VRAGEN
+            {
+                kind: "definitie",
+                badge: "Begrip uitleggen",
+                prompt: "Wat is de juiste uitleg van een 'persoonsvorm (pv)' volgens jouw kopie Belangrijke begrippen?",
+                options: [
+                    "Een werkwoordsvorm met een persoonsuitgang; aan de uitgang kun je zien welke persoon het onderwerp is (bijv. -t = 3e ev, -nt = 3e mv).",
+                    "Een woord dat extra informatie geeft bij een zelfstandig naamwoord, zoals een kenmerk.",
+                    "Het zinsdeel dat in een actieve zin de handeling ondergaat en in de accusativus staat.",
+                    "Een los woord dat aangeeft waar, wanneer of waarmee iets gebeurt."
+                ],
+                correct: 0,
+                explanation: "Precies! De persoonsvorm heeft een persoonsuitgang (zoals -t bij voca-t voor 3e ev, en -nt bij voca-nt voor 3e mv)."
+            },
+            {
+                kind: "definitie",
+                badge: "Begrip uitleggen",
+                prompt: "Hoe vind je het 'onderwerp (ond)' in een zin en in welke naamval staat het in het Latijn?",
+                options: [
+                    "Door te vragen Wie/Wat + pv + onderwerp? Latijn: accusativus.",
+                    "Door te vragen Wie/Wat + pv? In een actieve zin voert het de handeling uit, in een passieve zin ondergaat het de handeling. Latijn: nominativus.",
+                    "Door te kijken welk woord extra informatie geeft bij het werkwoord. Latijn: ablativus.",
+                    "Door te vragen Aan wie of voor wie iets gedaan wordt. Latijn: dativus."
+                ],
+                correct: 1,
+                explanation: "Goed! Je vraagt 'Wie/Wat + pv?'. In het Latijn staat het onderwerp in de nominativus (bijv. ancilla, servus, puer, capitulum)."
+            },
+            {
+                kind: "definitie",
+                badge: "Begrip uitleggen",
+                prompt: "Wat is een 'lijdend voorwerp (lv)' en hoe vind je dit zinsdeel?",
+                options: [
+                    "Het zinsdeel dat de handeling uitvoert; je vindt het met Wie/Wat + pv?",
+                    "Extra informatie bij een werkwoord (waar, hoe, waarmee).",
+                    "Het zinsdeel dat in een actieve zin de handeling ondergaat; je vindt het met Wie/Wat + pv + onderwerp? Latijn: accusativus.",
+                    "Extra informatie bij een zelfstandig naamwoord; staat in de genitivus."
+                ],
+                correct: 2,
+                explanation: "Klopt! Bijvoorbeeld in 'Marcus slaat Julia': Wie slaat Marcus? Julia (lijdend voorwerp, in het Latijn accusativus)."
+            },
+            {
+                kind: "definitie",
+                badge: "Begrip uitleggen",
+                prompt: "Wat is een 'bijvoeglijke bepaling (bijv bep)' en hoe wordt dit in het Latijn weergegeven?",
+                options: [
+                    "Extra informatie bij een werkwoord; in het Latijn altijd met de ablativus.",
+                    "Extra informatie bij een zelfstandig naamwoord (kenmerk of van wie iets is). Een bijvoeglijk naamwoord congrueert; een zelfstandig naamwoord staat in de genitivus.",
+                    "Een werkwoordsvorm zonder persoonsuitgang (infinitivus).",
+                    "Het zinsdeel dat de handeling uitvoert in een passieve zin."
+                ],
+                correct: 1,
+                explanation: "Helemaal goed! Bijv. 'een groot eiland' (insula magna -> congruentie) of 'de geldbuidel van Medus' (sacculus Medi -> genitivus)."
+            },
+            {
+                kind: "definitie",
+                badge: "Begrip uitleggen",
+                prompt: "Wat is een 'bijwoordelijke bepaling (bijw bep)'?",
+                options: [
+                    "Extra informatie bij een zelfstandig naamwoord (bijv. van wie iets is).",
+                    "Extra informatie bij een werkwoord: geeft aan waar, hoe, waarmee, wanneer iets gebeurt, waarheen iemand gaat of waarvandaan iemand komt.",
+                    "Het zinsdeel dat je vindt door te vragen Wie + pv + onderwerp?",
+                    "Een woord dat verwijst naar een persoon, zoals ik, jij, hij."
+                ],
+                correct: 1,
+                explanation: "Uitstekend! In het Latijn vaak een voorzetsel + ablativus (in villa, cum servis) of een los woord in de ablativus."
+            },
+
+            // TYPE 2: ZINSDELEN HERKENNEN IN NEDERLANDSE ZINNEN
+            {
+                kind: "herkennen",
+                badge: "Zinsdeel herkennen",
+                prompt: "Welk zinsdeel is het dikgedrukte deel in: 'Julia wordt geslagen door Marcus.' → [ Julia ]",
+                options: [
+                    "Onderwerp (ond) – in een passieve zin ondergaat het onderwerp de handeling",
+                    "Lijdend voorwerp (lv)",
+                    "Bijwoordelijke bepaling (bijw bep)",
+                    "Bijvoeglijke bepaling (bijv bep)"
+                ],
+                correct: 0,
+                explanation: "Let op deze valkuil uit je kopie! Wie wordt geslagen? Julia! In een passieve zin is Julia het onderwerp (nominativus)."
+            },
+            {
+                kind: "herkennen",
+                badge: "Zinsdeel herkennen",
+                prompt: "Welk zinsdeel is het dikgedrukte deel in: 'Julius reist [ in een draagstoel ] vanuit Tusculum naar zijn villa.'",
+                options: [
+                    "Lijdend voorwerp (lv)",
+                    "Bijvoeglijke bepaling (bijv bep)",
+                    "Bijwoordelijke bepaling (bijw bep)",
+                    "Onderwerp (ond)"
+                ],
+                correct: 2,
+                explanation: "'In een draagstoel' geeft extra informatie bij het werkwoord 'reist' (hoe/waarmee) en is dus een bijwoordelijke bepaling."
+            },
+            {
+                kind: "herkennen",
+                badge: "Zinsdeel herkennen",
+                prompt: "Welk zinsdeel is het dikgedrukte deel in: 'De geldbuidel [ van Medus ] ligt op de tafel.'",
+                options: [
+                    "Bijwoordelijke bepaling (bijw bep)",
+                    "Bijvoeglijke bepaling (bijv bep)",
+                    "Lijdend voorwerp (lv)",
+                    "Persoonsvorm (pv)"
+                ],
+                correct: 1,
+                explanation: "'Van Medus' geeft extra informatie bij het zelfstandig naamwoord 'geldbuidel' (van wie iets is). In het Latijn staat dit in de genitivus (sacculus Medi)."
+            },
+            {
+                kind: "herkennen",
+                badge: "Zinsdeel herkennen",
+                prompt: "Welk zinsdeel is het dikgedrukte deel in: 'De meester roept [ de stoute jongens ].'",
+                options: [
+                    "Onderwerp (ond)",
+                    "Bijwoordelijke bepaling (bijw bep)",
+                    "Lijdend voorwerp (lv)",
+                    "Persoonsvorm (pv)"
+                ],
+                correct: 2,
+                explanation: "Wie roept de meester? De stoute jongens! Dit ondergaat de handeling en is het lijdend voorwerp (Latijn: pueros improbos, accusativus)."
+            },
+            {
+                kind: "herkennen",
+                badge: "Zinsdeel herkennen",
+                prompt: "Welk zinsdeel is het dikgedrukte woord in: 'Een [ groot ] eiland ligt in de oceaan.'",
+                options: [
+                    "Bijvoeglijke bepaling (bijv bep)",
+                    "Bijwoordelijke bepaling (bijw bep)",
+                    "Onderwerp (ond)",
+                    "Lijdend voorwerp (lv)"
+                ],
+                correct: 0,
+                explanation: "'Groot' is een bijvoeglijk naamwoord dat een kenmerk geeft bij het zelfstandig naamwoord 'eiland' -> bijvoeglijke bepaling (Latijn: insula magna)."
+            },
+
+            // TYPE 3: ZELF EEN NEDERLANDS VOORBEELD GEVEN
+            {
+                kind: "zelfmaken",
+                badge: "Zelf voorbeeld geven",
+                targetPart: "Bijwoordelijke bepaling (bijw bep)",
+                prompt: "Bedenk een Nederlandse zin met een BIJWOORDELIJKE BEPALING (bijv. waar, waarmee, wanneer of waarheen) en benoem dat zinsdeel.",
+                instruction: "Schrijf eerst een volledige Nederlandse zin, en typ in het tweede vakje precies de woordgroep die de bijwoordelijke bepaling is.",
+                modelExample: "Zin: 'De slavin werkt in de tuin.' → Bijwoordelijke bepaling: 'in de tuin' (geeft aan waar het gebeurt, extra informatie bij het werkwoord 'werkt')."
+            },
+            {
+                kind: "zelfmaken",
+                badge: "Zelf voorbeeld geven",
+                targetPart: "Bijvoeglijke bepaling (bijv bep)",
+                prompt: "Bedenk een Nederlandse zin met een BIJVOEGLIJKE BEPALING (een eigenschap bij een zelfstandig naamwoord of 'van wie iets is').",
+                instruction: "Schrijf een Nederlandse zin en typ in het tweede vakje het woord of de woordgroep die extra informatie geeft bij een zelfstandig naamwoord.",
+                modelExample: "Zin: 'De mooie roos van Julia staat in de hal.' → Bijvoeglijke bepaling: 'mooie' of 'van Julia' (geeft extra info bij het zelfstandig naamwoord 'roos')."
+            },
+            {
+                kind: "zelfmaken",
+                badge: "Zelf voorbeeld geven",
+                targetPart: "Lijdend voorwerp (lv)",
+                prompt: "Bedenk een actieve Nederlandse zin met een LIJDEND VOORWERP en benoem welk deel het lijdend voorwerp is.",
+                instruction: "Tip: controleer met de vraag 'Wie/Wat + pv + onderwerp?'.",
+                modelExample: "Zin: 'Vader telt de munten.' → Lijdend voorwerp: 'de munten' (Wat telt vader? De munten)."
+            },
+            {
+                kind: "zelfmaken",
+                badge: "Zelf voorbeeld geven",
+                targetPart: "Onderwerp (ond) in een passieve zin",
+                prompt: "Bedenk een Nederlandse zin met een ONDERWERP (extra knap als je het ook in een passieve zin kunt!) en benoem het onderwerp.",
+                instruction: "Controleer met de vraag 'Wie/Wat + pv?'.",
+                modelExample: "Actief: 'De jongen huilt.' (Onderwerp: 'De jongen') • Passief: 'De slaaf wordt geroepen door de meester.' (Onderwerp: 'De slaaf')."
+            },
+            {
+                kind: "zelfmaken",
+                badge: "Zelf voorbeeld geven",
+                targetPart: "Persoonsvorm (pv)",
+                prompt: "Bedenk een Nederlandse zin en benoem de PERSOONSVORM (pv).",
+                instruction: "De persoonsvorm is het werkwoord dat van tijd/persoon verandert als je de zin in een andere tijd of meervoud zet.",
+                modelExample: "Zin: 'De meisjes zingen een lied.' → Persoonsvorm: 'zingen' (in het Latijn 3e mv op -nt: cantant)."
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // GLOBALE STATE & SCORE
+        // ---------------------------------------------------------------------
+        let globalScore = 0;
+        let globalStreak = 0;
+
+        function addScore(isCorrect) {
+            if (isCorrect) {
+                globalScore++;
+                globalStreak++;
+            } else {
+                globalStreak = 0;
+            }
+            document.getElementById('global-score').textContent = globalScore;
+            document.getElementById('global-streak').textContent = `${globalStreak} 🔥`;
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB NAVIGATIE
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-terracotta-700', 'text-white', 'shadow-sm');
+                btn.classList.add('text-stone-700', 'hover:bg-parchment-200');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-terracotta-700', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-stone-700', 'hover:bg-parchment-200');
+        }
+
+        function toggleCheatSheet(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 1 LOGICA: WOORDEN (FLASHCARDS & QUIZ)
+        // ---------------------------------------------------------------------
+        let currentCapFilter = 'ALL';
+        let filteredVocab = [...VOCAB_DATA];
+        let fcIndex = 0;
+        let fcFlipped = false;
+        let fcLearnedSet = new Set();
+
+        let vocabQuizType = 'mc';
+        let currentVQItem = null;
+        let vqAnswered = false;
+
+        function filterVocab(cap) {
+            currentCapFilter = cap;
+            document.querySelectorAll('.cap-filter').forEach(btn => {
+                if (String(btn.dataset.cap) === String(cap)) {
+                    btn.classList.add('bg-terracotta-700', 'text-white');
+                    btn.classList.remove('bg-parchment-100', 'text-stone-700');
+                } else {
+                    btn.classList.remove('bg-terracotta-700', 'text-white');
+                    btn.classList.add('bg-parchment-100', 'text-stone-700');
+                }
+            });
+
+            filteredVocab = cap === 'ALL'
+                ? [...VOCAB_DATA]
+                : VOCAB_DATA.filter(item => item.cap === cap);
+
+            fcIndex = 0;
+            fcFlipped = false;
+            renderFlashcard();
+            nextVocabQuestion();
+        }
+
+        function setVocabMode(mode) {
+            const fcView = document.getElementById('vocab-flashcards-view');
+            const qView = document.getElementById('vocab-quiz-view');
+            const btnFc = document.getElementById('mode-flashcards');
+            const btnQ = document.getElementById('mode-quiz');
+
+            if (mode === 'flashcards') {
+                fcView.classList.remove('hidden');
+                qView.classList.add('hidden');
+                btnFc.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnFc.classList.remove('text-stone-600');
+                btnQ.classList.remove('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnQ.classList.add('text-stone-600');
+            } else {
+                fcView.classList.add('hidden');
+                qView.classList.remove('hidden');
+                btnQ.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnQ.classList.remove('text-stone-600');
+                btnFc.classList.remove('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnFc.classList.add('text-stone-600');
+                nextVocabQuestion();
+            }
+        }
+
+        function renderFlashcard() {
+            const item = filteredVocab[fcIndex];
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.remove('rotate-y-180');
+            fcFlipped = false;
+
+            document.getElementById('fc-counter').textContent = `Kaart ${fcIndex + 1} van ${filteredVocab.length}`;
+            document.getElementById('fc-cap-badge').textContent = `Capitulum ${item.cap}`;
+            document.getElementById('fc-latin').textContent = item.la;
+            document.getElementById('fc-dutch').textContent = item.nl;
+            document.getElementById('fc-latin-sub').textContent = `(${item.la})`;
+        }
+
+        function flipFlashcard() {
+            const inner = document.getElementById('flashcard-inner');
+            fcFlipped = !fcFlipped;
+            if (fcFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function prevFlashcard() {
+            fcIndex = (fcIndex - 1 + filteredVocab.length) % filteredVocab.length;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            fcIndex = (fcIndex + 1) % filteredVocab.length;
+            renderFlashcard();
+        }
+
+        function markFlashcard(known) {
+            const item = filteredVocab[fcIndex];
+            if (known) {
+                fcLearnedSet.add(item.la);
+                addScore(true);
+            }
+            document.getElementById('fc-learned-count').textContent = fcLearnedSet.size;
+            nextFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = filteredVocab.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filteredVocab[i], filteredVocab[j]] = [filteredVocab[j], filteredVocab[i]];
+            }
+            fcIndex = 0;
+            renderFlashcard();
+        }
+
+        // Spatiebalk ondersteuning voor Flashcards
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                const tabWoorden = document.getElementById('tab-woorden');
+                const fcView = document.getElementById('vocab-flashcards-view');
+                if (!tabWoorden.classList.contains('hidden') && !fcView.classList.contains('hidden')) {
+                    e.preventDefault();
+                    flipFlashcard();
+                }
+            }
+        });
+
+        // Overhoor-quiz logica
+        function setVocabQuizType(type) {
+            vocabQuizType = type;
+            const btnMc = document.getElementById('vq-type-mc');
+            const btnType = document.getElementById('vq-type-type');
+            if (type === 'mc') {
+                btnMc.classList.add('bg-terracotta-700', 'text-white');
+                btnMc.classList.remove('bg-white', 'text-stone-700');
+                btnType.classList.remove('bg-terracotta-700', 'text-white');
+                btnType.classList.add('bg-white', 'text-stone-700');
+            } else {
+                btnType.classList.add('bg-terracotta-700', 'text-white');
+                btnType.classList.remove('bg-white', 'text-stone-700');
+                btnMc.classList.remove('bg-terracotta-700', 'text-white');
+                btnMc.classList.add('bg-white', 'text-stone-700');
+            }
+            nextVocabQuestion();
+        }
+
+        function nextVocabQuestion() {
+            vqAnswered = false;
+            const randomIndex = Math.floor(Math.random() * filteredVocab.length);
+            currentVQItem = filteredVocab[randomIndex];
+
+            document.getElementById('vq-cap-badge').textContent = `Cap ${currentVQItem.cap}`;
+            document.getElementById('vq-question').textContent = currentVQItem.la;
+            document.getElementById('vq-feedback').classList.add('hidden');
+            document.getElementById('vq-next-btn').classList.add('hidden');
+
+            const mcBox = document.getElementById('vq-mc-options');
+            const typeBox = document.getElementById('vq-type-box');
+
+            if (vocabQuizType === 'mc') {
+                mcBox.classList.remove('hidden');
+                typeBox.classList.add('hidden');
+                mcBox.innerHTML = '';
+
+                // Genereer 3 foute opties uit de hele lijst
+                const distractors = [];
+                while (distractors.length < 3) {
+                    const candidate = VOCAB_DATA[Math.floor(Math.random() * VOCAB_DATA.length)];
+                    if (candidate.nl !== currentVQItem.nl && !distractors.includes(candidate.nl)) {
+                        distractors.push(candidate.nl);
+                    }
+                }
+                const choices = [currentVQItem.nl, ...distractors].sort(() => Math.random() - 0.5);
+
+                choices.forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = "p-3.5 rounded-xl border border-parchment-300 bg-white hover:border-terracotta-600 text-sm font-semibold text-stone-800 transition text-center shadow-sm";
+                    btn.textContent = choice;
+                    btn.onclick = () => checkVocabMC(btn, choice);
+                    mcBox.appendChild(btn);
+                });
+            } else {
+                mcBox.classList.add('hidden');
+                typeBox.classList.remove('hidden');
+                const input = document.getElementById('vq-input');
+                input.value = '';
+                input.disabled = false;
+                input.focus();
+            }
+        }
+
+        function checkVocabMC(clickedBtn, chosenNl) {
+            if (vqAnswered) return;
+            vqAnswered = true;
+            const isCorrect = chosenNl === currentVQItem.nl;
+            addScore(isCorrect);
+
+            document.querySelectorAll('#vq-mc-options button').forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === currentVQItem.nl) {
+                    btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('bg-red-600', 'text-white', 'border-red-700');
+                }
+            });
+
+            showVocabFeedback(isCorrect);
+        }
+
+        function checkVocabTyped() {
+            if (vqAnswered) return;
+            const input = document.getElementById('vq-input');
+            const userVal = input.value.trim().toLowerCase();
+            if (!userVal) return;
+
+            vqAnswered = true;
+            input.disabled = true;
+
+            // Slimme controle voor meerdere betekenissen gescheiden door / of , of haakjes
+            const cleanTarget = currentVQItem.nl.toLowerCase().replace(/\(.*?\)/g, '').trim();
+            const parts = cleanTarget.split(/[/,;]+/).map(s => s.trim()).filter(Boolean);
+            const fullLower = currentVQItem.nl.toLowerCase();
+
+            const isCorrect = userVal === fullLower ||
+                parts.some(p => p === userVal || (userVal.length >= 3 && p.includes(userVal)));
+
+            addScore(isCorrect);
+            showVocabFeedback(isCorrect);
+        }
+
+        function showVocabFeedback(isCorrect) {
+            const fb = document.getElementById('vq-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+            if (isCorrect) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerHTML = `✅ <strong>Goed gedaan!</strong> <em>${currentVQItem.la}</em> betekent inderdaad: <strong>${currentVQItem.nl}</strong>.`;
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-900');
+                fb.innerHTML = `❌ <strong>Helaas!</strong> Het juiste antwoord voor <em>${currentVQItem.la}</em> is: <strong>${currentVQItem.nl}</strong>.`;
+            }
+            document.getElementById('vq-next-btn').classList.remove('hidden');
+        }
+
+        function toggleWordListModal() {
+            const modal = document.getElementById('wordlist-modal');
+            modal.classList.toggle('hidden');
+            const tbody = document.getElementById('wordlist-table-body');
+            if (tbody.innerHTML === '') {
+                tbody.innerHTML = VOCAB_DATA.map(w => `
+                    <tr>
+                        <td class="p-2 font-semibold text-terracotta-700">Cap ${w.cap}</td>
+                        <td class="p-2 font-medium text-stone-900">${w.la}</td>
+                        <td class="p-2 text-stone-700">${w.nl}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 2 LOGICA: WERKWOORDVORMEN
+        // ---------------------------------------------------------------------
+        let currentVerbIdx = 0;
+        let selectedVerbCat = null;
+        let verbAnswered = false;
+
+        function renderVerbQuestion() {
+            verbAnswered = false;
+            selectedVerbCat = null;
+            const item = VERB_FORMS_DATA[currentVerbIdx];
+
+            document.getElementById('verb-q-form').textContent = item.form;
+            document.getElementById('verb-q-hint').textContent = item.base;
+            const input = document.getElementById('verb-translation-input');
+            input.value = '';
+            input.disabled = false;
+
+            document.querySelectorAll('.vcat-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('bg-terracotta-700', 'text-white', 'border-terracotta-800');
+                btn.classList.add('bg-white', 'text-stone-800');
+            });
+
+            document.getElementById('verb-feedback').classList.add('hidden');
+            document.getElementById('verb-next-btn').classList.add('hidden');
+        }
+
+        function selectVerbCategory(cat) {
+            if (verbAnswered) return;
+            selectedVerbCat = cat;
+            document.querySelectorAll('.vcat-btn').forEach(btn => {
+                if (btn.textContent === cat) {
+                    btn.classList.add('bg-terracotta-700', 'text-white', 'border-terracotta-800');
+                    btn.classList.remove('bg-white', 'text-stone-800');
+                } else {
+                    btn.classList.remove('bg-terracotta-700', 'text-white', 'border-terracotta-800');
+                    btn.classList.add('bg-white', 'text-stone-800');
+                }
+            });
+        }
+
+        function checkVerbAnswer() {
+            if (verbAnswered) return;
+            const item = VERB_FORMS_DATA[currentVerbIdx];
+            const userTrans = document.getElementById('verb-translation-input').value.trim().toLowerCase().replace(/[!?.]/g, '');
+
+            if (!selectedVerbCat && !userTrans) {
+                const fb = document.getElementById('verb-feedback');
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                fb.textContent = "Kies eerst een vorm (stap 1) en typ een vertaling (stap 2).";
+                return;
+            }
+
+            verbAnswered = true;
+            const catCorrect = selectedVerbCat === item.category;
+            const transCorrect = item.accept.some(ans => userTrans === ans || (userTrans.length >= 4 && ans.includes(userTrans)));
+            const fullCorrect = catCorrect && transCorrect;
+
+            addScore(fullCorrect);
+
+            const fb = document.getElementById('verb-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900', 'bg-amber-100', 'text-amber-900');
+
+            if (fullCorrect) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerHTML = `
+                    <p class="font-bold">✅ Uitstekend!</p>
+                    <p class="mt-1"><strong>Vorm:</strong> ${item.category}</p>
+                    <p><strong>Vertaling:</strong> ${item.model}</p>
+                    <p class="text-xs mt-1.5 opacity-90"><em>Uitleg:</em> ${item.explanation}</p>
+                `;
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-900');
+                fb.innerHTML = `
+                    <p class="font-bold">❌ Controleer het juiste antwoord:</p>
+                    <p class="mt-1"><strong>Juiste vorm:</strong> ${item.category} ${catCorrect ? '✓' : '(jij koos: ' + (selectedVerbCat || 'niets') + ')'}</p>
+                    <p><strong>Juiste vertaling:</strong> ${item.model}</p>
+                    <p class="text-xs mt-1.5 opacity-90"><em>Uitleg:</em> ${item.explanation}</p>
+                `;
+            }
+
+            document.getElementById('verb-next-btn').classList.remove('hidden');
+        }
+
+        function nextVerbQuestion() {
+            currentVerbIdx = (currentVerbIdx + 1) % VERB_FORMS_DATA.length;
+            renderVerbQuestion();
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 3 LOGICA: ZINNEN MET BIJWOORDELIJKE BEPALINGEN
+        // ---------------------------------------------------------------------
+        let currentSentIdx = 0;
+
+        function renderSentence() {
+            const s = SENTENCES_DATA[currentSentIdx];
+            document.getElementById('sent-counter').textContent = `Zin ${currentSentIdx + 1} van ${SENTENCES_DATA.length}`;
+            document.getElementById('sent-type-badge').textContent = `Bijwoordelijke bepaling: ${s.type}`;
+            document.getElementById('sent-latin').textContent = s.latin;
+            document.getElementById('sent-word-hints').textContent = s.hints;
+            document.getElementById('sent-word-hints').classList.add('hidden');
+            document.getElementById('sent-input').value = '';
+            document.getElementById('sent-analysis-box').classList.add('hidden');
+        }
+
+        function toggleSentenceHints() {
+            document.getElementById('sent-word-hints').classList.toggle('hidden');
+        }
+
+        function revealSentenceAnalysis() {
+            const s = SENTENCES_DATA[currentSentIdx];
+            document.getElementById('sent-model-translation').textContent = s.translation;
+            document.getElementById('sent-breakdown').innerHTML = s.breakdown.map(line => `<li>• ${line}</li>`).join('');
+            document.getElementById('sent-analysis-box').classList.remove('hidden');
+        }
+
+        function scoreSentenceSelfCheck(btn) {
+            addScore(true);
+            btn.disabled = true;
+            btn.textContent = "✓ Punt geteld!";
+            btn.classList.add('opacity-60');
+        }
+
+        function prevSentence() {
+            currentSentIdx = (currentSentIdx - 1 + SENTENCES_DATA.length) % SENTENCES_DATA.length;
+            renderSentence();
+        }
+
+        function nextSentence() {
+            currentSentIdx = (currentSentIdx + 1) % SENTENCES_DATA.length;
+            renderSentence();
+        }
+
+        // ---------------------------------------------------------------------
+        // TAB 4 LOGICA: BELANGRIJKE BEGRIPPEN & ZINSDELEN
+        // ---------------------------------------------------------------------
+        let grammarMode = 'all';
+        let filteredGrammarQs = [...GRAMMAR_QUESTIONS];
+        let gqIdx = 0;
+        let gqAnswered = false;
+
+        function setGrammarSubTab(sub) {
+            const qView = document.getElementById('grammar-quiz-view');
+            const tView = document.getElementById('grammar-theory-view');
+            const btnQ = document.getElementById('gsub-quiz');
+            const btnT = document.getElementById('gsub-theory');
+
+            if (sub === 'quiz') {
+                qView.classList.remove('hidden');
+                tView.classList.add('hidden');
+                btnQ.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnQ.classList.remove('text-stone-600');
+                btnT.classList.remove('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnT.classList.add('text-stone-600');
+            } else {
+                qView.classList.add('hidden');
+                tView.classList.remove('hidden');
+                btnT.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnT.classList.remove('text-stone-600');
+                btnQ.classList.remove('bg-white', 'text-terracotta-700', 'shadow-sm');
+                btnQ.classList.add('text-stone-600');
+            }
+        }
+
+        function setGrammarMode(mode) {
+            grammarMode = mode;
+            document.querySelectorAll('.gmode-btn').forEach(btn => {
+                if (btn.dataset.gmode === mode) {
+                    btn.classList.add('bg-terracotta-700', 'text-white');
+                    btn.classList.remove('bg-parchment-100', 'text-stone-700');
+                } else {
+                    btn.classList.remove('bg-terracotta-700', 'text-white');
+                    btn.classList.add('bg-parchment-100', 'text-stone-700');
+                }
+            });
+
+            filteredGrammarQs = mode === 'all'
+                ? [...GRAMMAR_QUESTIONS]
+                : GRAMMAR_QUESTIONS.filter(q => q.kind === mode);
+
+            gqIdx = 0;
+            renderGrammarQuestion();
+        }
+
+        function renderGrammarQuestion() {
+            gqAnswered = false;
+            const q = filteredGrammarQs[gqIdx];
+
+            document.getElementById('gq-badge').textContent = q.badge;
+            document.getElementById('gq-prompt').textContent = q.prompt;
+            document.getElementById('gq-feedback').classList.add('hidden');
+            document.getElementById('gq-next-btn').classList.add('hidden');
+
+            const optBox = document.getElementById('gq-options');
+            const selfBox = document.getElementById('gq-self-box');
+
+            if (q.kind === 'zelfmaken') {
+                optBox.classList.add('hidden');
+                selfBox.classList.remove('hidden');
+                document.getElementById('gq-self-instruction').textContent = q.instruction;
+                document.getElementById('gq-self-sentence').value = '';
+                document.getElementById('gq-self-part').value = '';
+            } else {
+                selfBox.classList.add('hidden');
+                optBox.classList.remove('hidden');
+                optBox.innerHTML = '';
+
+                q.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3.5 rounded-xl border border-parchment-300 bg-white hover:border-terracotta-600 text-sm font-medium text-stone-800 transition shadow-sm";
+                    btn.textContent = optText;
+                    btn.onclick = () => checkGrammarMC(btn, idx);
+                    optBox.appendChild(btn);
+                });
+            }
+        }
+
+        function checkGrammarMC(clickedBtn, chosenIdx) {
+            if (gqAnswered) return;
+            gqAnswered = true;
+            const q = filteredGrammarQs[gqIdx];
+            const isCorrect = chosenIdx === q.correct;
+            addScore(isCorrect);
+
+            document.querySelectorAll('#gq-options button').forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-700');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('bg-red-600', 'text-white', 'border-red-700');
+                }
+            });
+
+            const fb = document.getElementById('gq-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+            if (isCorrect) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerHTML = `✅ <strong>Goed!</strong> ${q.explanation}`;
+            } else {
+                fb.classList.add('bg-red-100', 'text-red-900');
+                fb.innerHTML = `❌ <strong>Niet helemaal.</strong> ${q.explanation}`;
+            }
+
+            document.getElementById('gq-next-btn').classList.remove('hidden');
+        }
+
+        function checkGrammarSelfExample() {
+            if (gqAnswered) return;
+            const q = filteredGrammarQs[gqIdx];
+            const sentence = document.getElementById('gq-self-sentence').value.trim();
+            const part = document.getElementById('gq-self-part').value.trim();
+
+            const fb = document.getElementById('gq-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+
+            if (sentence.split(/\s+/).length < 2 || !part) {
+                fb.classList.add('bg-amber-100', 'text-amber-900');
+                fb.textContent = "Vul zowel een volledige Nederlandse zin als het benoemde zinsdeel in.";
+                return;
+            }
+
+            const partInSentence = sentence.toLowerCase().includes(part.toLowerCase());
+            gqAnswered = true;
+            addScore(partInSentence);
+
+            fb.classList.add('bg-emerald-100', 'text-emerald-900');
+            fb.innerHTML = `
+                <p class="font-bold">📝 Jouw inzending is opgeslagen ter controle!</p>
+                <p class="mt-1"><strong>Jouw zin:</strong> "${sentence}"</p>
+                <p><strong>Jouw ${q.targetPart}:</strong> "${part}" ${partInSentence ? '✅ (komt netjes voor in je zin!)' : '⚠️ (let op: dit staat niet letterlijk in je zin)'}</p>
+                <div class="mt-2 pt-2 border-t border-emerald-700/20 text-xs">
+                    <strong>Voorbeeld uit de theorie ter vergelijking:</strong><br>${q.modelExample}
+                </div>
+            `;
+            document.getElementById('gq-next-btn').classList.remove('hidden');
+        }
+
+        function nextGrammarQuestion() {
+            gqIdx = (gqIdx + 1) % filteredGrammarQs.length;
+            renderGrammarQuestion();
+        }
+
+        // ---------------------------------------------------------------------
+        // INITIALISATIE BIJ LADEN VAN DE PAGINA
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFlashcard();
+            renderVerbQuestion();
+            renderSentence();
+            renderGrammarQuestion();
+        });
+    </script>
+</body>
+</html>
